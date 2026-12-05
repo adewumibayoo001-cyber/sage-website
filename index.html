@@ -1297,7 +1297,7 @@ $('sub-form').addEventListener('submit', async event => {
       body: JSON.stringify({ p_email: input.value })
     });
     if (!res.ok) throw new Error(res.status);
-    note.textContent = 'You are on the list.';
+    note.textContent = 'New to the list? Check your inbox to confirm.';
     input.value = '';
   } catch (e) {
     note.textContent = 'Sign-up did not go through. Please try again.';
