@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Unsubscribe | Fridzo</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+  background: #0A0A08; color: #fff; font-family: Inter, Helvetica, Arial, sans-serif; text-align: center; }
+h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: 2.4rem; margin: 0 0 12px; }
+p { color: #bdbdb5; line-height: 1.6; margin: 0 0 24px; max-width: 36ch; margin-inline: auto; }
+button { background: #4A6B28; color: #fff; border: 0; border-radius: 30px; padding: 14px 28px; font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+a { color: #B8965A; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Leave Dish of the Week?</h1>
+  <p id="msg" role="status">You will stop getting the Monday email.</p>
+  <button id="go" type="button">Unsubscribe</button>
+  <p style="margin-top:24px"><a href="/">Back to Fridzo</a></p>
+</main>
+<script>
+// a button rather than unsubscribing on load: mail scanners open links on their own
+const SB_URL = 'https://iblbmwvenwjrexcukokn.supabase.co';
+const SB_KEY = 'sb_publishable_O2HF8ddD5rThOHFZx7HiwQ_kTU_2cpW';
+const $ = id => document.getElementById(id);
+const token = new URLSearchParams(location.search).get('t') || '';
+if (!/^[0-9a-f-]{36}$/i.test(token)) {
+  $('msg').textContent = 'This link is incomplete. Use the Unsubscribe link in your email.';
+  $('go').hidden = true;
+}
+$('go').addEventListener('click', async () => {
+  $('go').disabled = true;
+  try {
+    const res = await fetch(SB_URL + '/rest/v1/rpc/unsubscribe_weekly_dish', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: token })
+    });
+    if (!res.ok) throw new Error();
+    $('title').textContent = 'You are unsubscribed';
+    $('msg').textContent = 'We have removed your address from the list.';
+    $('go').hidden = true;
+  } catch {
+    $('msg').textContent = 'That did not work. Please try again.';
+    $('go').disabled = false;
+  }
+});
+</script>
+</body>
+</html>
