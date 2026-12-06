@@ -51,6 +51,7 @@
 }
 </script>
 
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
@@ -78,6 +79,8 @@
   --gutter: max(20px, env(safe-area-inset-left, 0px));
   --gutter-r: max(20px, env(safe-area-inset-right, 0px));
   --max-w: 1100px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.87, 0, 0.13, 1);
   color-scheme: dark;
 }
 
@@ -153,7 +156,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   font-weight: 500;
   color: var(--fg-dim);
   letter-spacing: 0.04em;
-  transition: color 0.3s;
+  transition: color 0.45s var(--ease-out);
 }
 .nav-right a:hover { color: var(--white); }
 .nav-dl {
@@ -163,7 +166,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   border-radius: 100px;
   font-weight: 600 !important;
   letter-spacing: 0 !important;
-  transition: opacity 0.3s;
+  transition: opacity 0.45s var(--ease-out);
 }
 .nav-dl:hover { opacity: 0.85; color: var(--white) !important; }
 @media (max-width: 600px) {
@@ -233,7 +236,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   border-radius: 100px;
   border: none;
   cursor: pointer;
-  transition: opacity 0.3s;
+  transition: opacity 0.45s var(--ease-out);
   text-decoration: none;
 }
 .btn-primary:hover { opacity: 0.85; }
@@ -250,7 +253,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   border-radius: 100px;
   border: 1px solid rgba(255,255,255,0.12);
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.45s var(--ease-out);
   text-decoration: none;
 }
 .btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
@@ -422,7 +425,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   font-family: var(--sans);
   font-size: 0.88rem;
   outline: none;
-  transition: border-color 0.3s;
+  transition: border-color 0.45s var(--ease-out);
 }
 .sub-form input:focus { border-color: var(--accent); }
 .sub-form input::placeholder { color: var(--fg-dim); }
@@ -437,7 +440,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   border-radius: 100px;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 0.3s;
+  transition: opacity 0.45s var(--ease-out);
 }
 .sub-form button:hover { opacity: 0.85; }
 @media (max-width: 440px) {
@@ -455,7 +458,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   .archive-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
 }
 .archive-card {
-  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform 0.6s var(--ease-out);
 }
 .archive-card:hover { transform: translateY(-4px); }
 .archive-thumb {
@@ -549,7 +552,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all 0.45s var(--ease-out);
   user-select: none;
 }
 .pill:hover { border-color: #9A9589; }
@@ -740,7 +743,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   font-size: 0.88rem;
   border: none;
   cursor: pointer;
-  transition: opacity 0.3s;
+  transition: opacity 0.45s var(--ease-out);
   text-decoration: none;
 }
 .price-btn:hover { opacity: 0.85; }
@@ -774,7 +777,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   font-size: 1.1rem;
   color: var(--fg-dim);
   flex-shrink: 0;
-  transition: transform 0.3s;
+  transition: transform 0.45s var(--ease-out);
 }
 .faq-item.open .faq-q::after { content: '−'; }
 .faq-a {
@@ -827,7 +830,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   display: flex;
   gap: 24px;
 }
-.footer-links a { transition: color 0.3s; }
+.footer-links a { transition: color 0.45s var(--ease-out); }
 .footer-links a:hover { color: var(--fg); }
 
 /* ===== ARTWORK ===== */
@@ -865,6 +868,108 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ===== PREMIUM LAYER ===== */
+::selection { background: var(--accent); color: var(--bg); }
+body { font-size: 16px; }
+
+/* Hero: the photo bleeds off the right edge and dissolves into the page; the dish name sits over it */
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: 0; }
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -8%;
+  top: 6%;
+  width: 62%;
+  aspect-ratio: 1;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(184, 150, 90, 0.16), transparent 72%);
+}
+.hero-media { margin: 0; }
+.hero .dish-frame {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,0.55) 32%, #000 64%), linear-gradient(to top, transparent 0, #000 20%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,0.55) 32%, #000 64%), linear-gradient(to top, transparent 0, #000 20%);
+  mask-composite: intersect;
+}
+.hero-content { width: 100%; }
+.hero h1 {
+  font-size: clamp(3.4rem, 11vw, 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  text-shadow: 0 4px 60px rgba(0, 0, 0, 0.55);
+}
+.hero h1.long { font-size: clamp(3rem, 8vw, 7rem); }
+.hero-body { font-size: 1.15rem; color: #B7B4AC; max-width: 40ch; }
+.hero-eyebrow, .issue-meta { font-size: 0.76rem; }
+.hero-eyebrow { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9); }
+.label, .spotlight-tag { font-size: 0.74rem; }
+@media (min-width: 740px) {
+  .hero { display: flex; min-height: clamp(660px, calc(100svh - 76px), 920px); }
+  .hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 64%; z-index: -1; }
+  .hero-content { display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero-text { padding-block: 120px 56px; max-width: 880px; }
+}
+@media (max-width: 739px) {
+  .hero-media { height: 60svh; min-height: 380px; }
+  .hero .dish-frame {
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+    mask-composite: add;
+  }
+  .hero-content { margin-top: -20svh; position: relative; }
+  .hero-text { padding-bottom: 28px; }
+  .hero h1 { font-size: clamp(3.2rem, 17vw, 5.5rem); }
+  .hero h1.long { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+}
+
+/* Type scale: bigger jumps between display, headings and body */
+.heading { font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
+.final .heading { font-size: clamp(2.8rem, 8vw, 6.25rem); }
+.sub { font-size: 1.05rem; }
+.tip h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
+.tip p { font-size: 0.95rem; }
+@media (min-width: 700px) {
+  .tips-grid .tip:nth-child(2) { margin-top: 56px; }
+}
+
+/* Load choreography: photo wipes in, name rises word by word, then the rest follows */
+.js .hero .dish-frame { clip-path: inset(100% 0 0 0); transform: scale(1.14); }
+.js.ready .hero .dish-frame {
+  clip-path: inset(0);
+  transform: none;
+  transition: clip-path 1.4s var(--ease-io) 0.05s, transform 2s var(--ease-out) 0.05s;
+}
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.12em 0; margin: 0 -0.04em -0.12em 0; }
+.hero h1 .wi { display: inline-block; }
+.js .hero h1 .wi { transform: translateY(110%); }
+.js.ready .hero h1 .wi { transform: none; transition: transform 1.2s var(--ease-out) calc(0.3s + var(--i) * 0.09s); }
+.js .hero-eyebrow, .js .hero-body, .js .hero-actions, .js .issue-meta { opacity: 0; transform: translateY(18px); }
+.js.ready .hero-eyebrow, .js.ready .hero-body, .js.ready .hero-actions, .js.ready .issue-meta {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s var(--ease-out) var(--t), transform 0.9s var(--ease-out) var(--t);
+}
+.hero-eyebrow { --t: 0.15s; }
+.hero-body { --t: 0.6s; }
+.hero-actions { --t: 0.75s; }
+.issue-meta { --t: 0.95s; }
+
+/* Scroll reveals: transform and opacity only */
+.rv { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms); }
+.rv.in { opacity: 1; transform: none; }
+.btn-primary:hover, .btn-ghost:hover, .nav-dl:hover { transform: translateY(-2px); }
+.btn-primary, .btn-ghost, .nav-dl { transition-property: opacity, transform, border-color, color; }
 </style>
 </head>
 <body>
@@ -883,8 +988,11 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
 </nav>
 
 <!-- HERO -->
-<section class="hero wrap">
-  <div class="hero-grid">
+<section class="hero">
+  <div class="hero-media">
+    <img class="dish-frame" id="dish-img" src="/assets/weekly/hero.jpg" alt="A pot of smoky jollof rice with fried plantain and grilled chicken" width="920" height="1150" fetchpriority="high">
+  </div>
+  <div class="wrap hero-content">
     <div class="hero-text">
       <span class="hero-eyebrow">Dish of the Week</span>
       <h1 id="dish-title">Smoky<br>Jollof Rice</h1>
@@ -894,12 +1002,11 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
         <a href="#subscribe" class="btn-ghost">Get weekly dishes</a>
       </div>
     </div>
-    <img class="dish-frame" id="dish-img" src="/assets/weekly/hero.jpg" alt="A pot of smoky jollof rice with fried plantain and grilled chicken" width="920" height="1150">
-  </div>
-  <div class="issue-meta">
-    <span id="dish-week">30 Nov to 6 Dec</span>
-    <span id="dish-cuisine">West African</span>
-    <span>Android on Google Play</span>
+    <div class="issue-meta">
+      <span id="dish-week">30 Nov to 6 Dec</span>
+      <span id="dish-cuisine">West African</span>
+      <span>Android on Google Play</span>
+    </div>
   </div>
 </section>
 
@@ -1230,9 +1337,30 @@ function weekLabel(start) {
   return fmt.format(from) + ' to ' + fmt.format(to);
 }
 
+// The dish name is split into words that rise one after another. Only rebuilt when the name changes.
+function setTitle(text) {
+  const h1 = $('dish-title');
+  const words = text.trim().split(/\s+/);
+  if (h1.dataset.title === words.join(' ')) return;
+  h1.dataset.title = words.join(' ');
+  h1.setAttribute('aria-label', words.join(' '));
+  h1.classList.toggle('long', words.join(' ').length > 20);
+  h1.replaceChildren(...words.flatMap((word, i) => {
+    const outer = document.createElement('span');
+    outer.className = 'w';
+    outer.setAttribute('aria-hidden', 'true');
+    const inner = document.createElement('span');
+    inner.className = 'wi';
+    inner.style.setProperty('--i', i);
+    inner.textContent = word;
+    outer.append(inner);
+    return i ? [document.createTextNode(' '), outer] : [outer];
+  }));
+}
+
 function showDishes(dishes) {
   const [now, ...past] = dishes;
-  $('dish-title').textContent = now.title;
+  setTitle(now.title);
   $('dish-desc').textContent = now.description;
   $('dish-img').src = imageUrl(now.image_path);
   $('dish-img').alt = now.title;
@@ -1304,6 +1432,27 @@ $('sub-form').addEventListener('submit', async event => {
   }
   button.disabled = false;
 });
+
+setTitle($('dish-title').innerText.replace(/\s+/g, ' '));
+
+// start the choreography once the photo and fonts are ready, or after 1.5s at most
+const root = document.documentElement;
+Promise.race([
+  Promise.all([$('dish-img').decode().catch(() => {}), document.fonts ? document.fonts.ready : 0]),
+  new Promise(done => setTimeout(done, 1500))
+]).then(() => requestAnimationFrame(() => root.classList.add('ready')));
+
+// sections rise as they enter; a grid reveals its children one after another
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('in'); seen.unobserve(entry.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.band:not(.nav):not(.footer) .band-inner > *').forEach(block => {
+    const parts = getComputedStyle(block).display === 'grid' && block.children.length > 1 && !block.classList.contains('archive-grid')
+      ? [...block.children] : [block];
+    parts.forEach((part, i) => { part.classList.add('rv'); part.style.setProperty('--d', i); seen.observe(part); });
+  });
+}
 
 loadDishes();
 </script>
