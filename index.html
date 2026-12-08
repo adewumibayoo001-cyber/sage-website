@@ -970,6 +970,159 @@ body { font-size: 16px; }
 .rv.in { opacity: 1; transform: none; }
 .btn-primary:hover, .btn-ghost:hover, .nav-dl:hover { transform: translateY(-2px); }
 .btn-primary, .btn-ghost, .nav-dl { transition-property: opacity, transform, border-color, color; }
+
+/* ===== GLASS ===== */
+/* Frosted panels only where there is imagery behind them: nav, hero, sign-up and the closing call to action */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.nav {
+  background: rgba(10, 10, 8, 0.7);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-ghost, .issue-meta, .sub-form input {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+.btn-ghost { color: var(--fg); }
+.issue-meta {
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 24px;
+  margin-bottom: 40px;
+  border-radius: 100px;
+  gap: 8px 22px;
+}
+@media (max-width: 739px) {
+  .issue-meta { border-radius: 22px; padding: 14px 20px; }
+}
+.final-band .band-inner { padding-block: 96px; }
+.final-band .final {
+  min-height: 0;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 72px 40px;
+  border-radius: 32px;
+  background: rgba(10, 10, 8, 0.4);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine), 0 40px 90px -20px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  text-shadow: none;
+}
+@media (max-width: 700px) {
+  .final-band .band-inner { padding-block: 56px; }
+  .final-band .final { padding: 48px 22px; border-radius: 24px; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: rgba(10, 10, 8, 0.94); }
+  .btn-ghost, .issue-meta, .sub-form input { background: rgba(30, 30, 27, 0.9); }
+  .final-band .final { background: rgba(10, 10, 8, 0.78); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav { background: rgba(10, 10, 8, 0.97); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .btn-ghost, .issue-meta, .sub-form input { background: rgba(30, 30, 27, 0.95); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .final-band .final { background: rgba(10, 10, 8, 0.9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ===== EXPLODED VIEW ===== */
+/* --p runs from 0 (assembled) to 1 (apart) as the section scrolls; it stays 1 without script */
+.explode { --p: 1; --nav-h: 78px; height: 340svh; overflow-x: clip; }
+.explode-stage {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100svh - var(--nav-h));
+  min-height: 560px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter-r);
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+}
+.explode-head { align-self: center; }
+.explode-head .heading { font-size: clamp(2.4rem, 4.6vw, 3.8rem); }
+.explode-head .sub { color: var(--fg-dim); }
+.explode-layers { list-style: none; margin: 0; padding: 0; position: relative; container-type: size; transform: scale(calc(1 + (1 - var(--p)) * 0.45)); }
+.layer {
+  --w: min(52cqw, 40cqh);
+  position: absolute;
+  inset: calc(50% - var(--p) * 2.5cqh) 0 auto;
+  height: 0;
+  transform: translateY(calc(var(--p) * var(--to) * 1cqh + (1 - var(--p)) * (2cqh + var(--seat, 0) * var(--w))));
+  will-change: transform;
+}
+.layer img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(var(--w) * (var(--size, 1) * var(--p) + var(--sit-size, var(--size, 1)) * (1 - var(--p))));
+  height: auto;
+  max-width: none;
+  transform: translate(calc(-50% + var(--aside, 0) * var(--w) * (1 - var(--p))), -50%);
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+.layer p {
+  position: absolute;
+  top: 0;
+  width: calc(50% - min(26cqw, 20cqh) - 8px);
+  transform: translateY(-50%);
+  opacity: clamp(0, (var(--p) - 0.45) * 3, 1);
+}
+.layer:nth-child(odd) p { left: 0; text-align: right; }
+.layer:nth-child(even) p { right: 0; }
+.layer strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.15; color: var(--white); }
+.layer span { display: block; margin-top: 4px; font-size: 0.82rem; line-height: 1.5; color: #A9A69E; }
+.layer-peppers { opacity: clamp(0, var(--p) * 2.5, 1); }
+.layer-stew { opacity: clamp(0, var(--p) * 4, 1); }
+/* --size is the width when apart; --sit-size, --seat (down) and --aside place it in the pot */
+.layer-chicken { --seat: -0.045; --aside: -0.095; }
+.layer-plantain { --seat: 0.035; --aside: 0.11; }
+.layer-rice { --seat: 0; }
+.layer-stew { --seat: 0.005; }
+.layer-chicken img { --size: 0.56; --sit-size: 0.5; }
+.layer-plantain img { --size: 0.52; --sit-size: 0.42; }
+.layer-rice img { --size: 0.74; --sit-size: 0.74; }
+.layer-stew img { --size: 0.68; --sit-size: 0.84; }
+.layer-peppers img { --size: 0.82; --sit-size: 0.7; }
+.layer-pot-front img { filter: none; }
+@media (max-width: 739px) {
+  .explode-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+  .explode-head { align-self: end; padding-top: 24px; }
+  .explode-head .label { margin-bottom: 10px; }
+  .explode-head .sub { margin-top: 6px; }
+  .layer { --w: min(54cqw, 38cqh); }
+  .layer img { left: calc(50% - var(--p) * 23%); }
+  .layer p, .layer:nth-child(odd) p { left: 56%; right: 0; width: auto; text-align: left; }
+  .layer strong { font-size: 1.1rem; }
+  .layer span { font-size: 0.76rem; }
+}
+/* short windows: let the stage fit under the nav */
+@media (max-height: 640px) {
+  .explode-stage { min-height: 0; }
+}
+/* small screens: names only, so six labels never collide */
+@media (max-width: 359px), (max-width: 739px) and (max-height: 700px) {
+  .explode-stage { min-height: 0; }
+  .explode-head { padding-top: 12px; }
+  .explode-head .heading { font-size: 1.7rem; margin-bottom: 0; }
+  .explode-head .sub { display: none; }
+  .layer span { display: none; }
+  .layer strong { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explode { height: auto; padding-block: 64px; }
+  .explode-stage { position: static; height: 900px; }
+}
 </style>
 </head>
 <body>
@@ -1063,6 +1216,46 @@ body { font-size: 16px; }
     </div>
   </div>
 </div>
+
+<!-- INSIDE A PAST DISH: exploded view -->
+<section class="explode" id="inside" aria-labelledby="inside-title">
+  <div class="explode-stage">
+    <div class="explode-head">
+      <div class="label" id="inside-kicker">From a past week</div>
+      <h2 class="heading heading-white" id="inside-title">Inside Smoky Jollof Rice</h2>
+      <p class="sub">Scroll to take it apart and put it back.</p>
+    </div>
+    <ul class="explode-layers">
+      <li class="layer layer-chicken" style="--to:-39; z-index:6">
+        <img src="/assets/weekly/exploded/chicken.webp" alt="" width="760" height="507" loading="lazy">
+        <p><strong>Grilled chicken</strong><span>Seasoned and grilled on its own, so it stays juicy.</span></p>
+      </li>
+      <li class="layer layer-plantain" style="--to:-23.5; z-index:5">
+        <img src="/assets/weekly/exploded/plantain.webp" alt="" width="760" height="507" loading="lazy">
+        <p><strong>Fried plantain</strong><span>Ripe, with black spots, for sweet caramel edges.</span></p>
+      </li>
+      <li class="layer layer-rice" style="--to:-8; z-index:4">
+        <img src="/assets/weekly/exploded/rice.webp" alt="" width="760" height="507" loading="lazy">
+        <p><strong>Long grain rice</strong><span>Parboiled and rinsed, then steamed in the stew.</span></p>
+      </li>
+      <li class="layer layer-stew" style="--to:8; z-index:3">
+        <img src="/assets/weekly/exploded/stew.webp" alt="" width="760" height="507" loading="lazy">
+        <p><strong>Smoky stew base</strong><span>Fried down until the oil floats to the top.</span></p>
+      </li>
+      <li class="layer layer-peppers" style="--to:23.5; z-index:2">
+        <img src="/assets/weekly/exploded/peppers.webp" alt="" width="760" height="507" loading="lazy">
+        <p><strong>The fresh start</strong><span>Tomato, red pepper, scotch bonnet, onion and bay leaf.</span></p>
+      </li>
+      <li class="layer layer-pot" style="--to:39; z-index:1">
+        <img src="/assets/weekly/exploded/pot.webp" alt="" width="760" height="507" loading="lazy">
+        <p><strong>A heavy pot</strong><span>A thick base builds the smoky crust without burning.</span></p>
+      </li>
+      <li class="layer layer-pot-front" aria-hidden="true" style="--to:39; z-index:7">
+        <img src="/assets/weekly/exploded/pot-front.webp" alt="" width="760" height="507" loading="lazy">
+      </li>
+    </ul>
+  </div>
+</section>
 
 <!-- ARCHIVE (warm) -->
 <div class="band warm section-gap" id="archive">
@@ -1386,6 +1579,8 @@ function showDishes(dishes) {
   if (tag) tag.hidden = now.spotlight_name !== 'Cameroon pepper';
 
   $('archive').hidden = past.length === 0;
+  // the exploded view is of the jollof; call it last week's only while it is
+  $('inside-kicker').textContent = past[0] && past[0].title === 'Smoky Jollof Rice' ? "Last week's dish" : 'From the archive';
   $('archive-grid').replaceChildren(...past.map(dish => {
     const card = el('div', 'archive-card');
     const img = el('img', 'archive-thumb');
@@ -1452,6 +1647,25 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
       ? [...block.children] : [block];
     parts.forEach((part, i) => { part.classList.add('rv'); part.style.setProperty('--d', i); seen.observe(part); });
   });
+}
+
+// exploded view: scroll position drives how far the layers are apart
+const inside = $('inside');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let queued = false;
+  const spread = () => {
+    queued = false;
+    const box = inside.getBoundingClientRect();
+    const run = box.height - innerHeight;
+    // assembled as it arrives, fully apart about three quarters of the way through
+    const at = (78 - box.top) / run;
+    const t = Math.min(1, Math.max(0, Math.min(at / 0.36, (0.88 - at) / 0.3)));
+    inside.style.setProperty('--p', (t * t * (3 - 2 * t)).toFixed(4));
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(spread); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  spread();
 }
 
 loadDishes();
