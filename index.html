@@ -37,7 +37,7 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD",
-    "description": "Free with optional Fridzo Pro subscription at $9.99/month"
+    "description": "Free with optional Fridzo Pro subscription"
   },
   "featureList": [
     "Pantry management across fridge, freezer and pantry",
@@ -653,103 +653,6 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   line-height: 1.6;
 }
 
-/* ===== PRICING ===== */
-.pricing-grid {
-  display: grid;
-  gap: 24px;
-  margin-top: 48px;
-}
-@media (min-width: 600px) {
-  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
-}
-.price-card {
-  background: var(--bg-warm);
-  border-radius: 20px;
-  padding: 40px;
-  position: relative;
-}
-.price-card.pop { border: 2px solid var(--green); }
-.price-pop-label {
-  position: absolute;
-  top: -10px;
-  left: 40px;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--white);
-  background: var(--green);
-  padding: 4px 16px;
-  border-radius: 100px;
-}
-.price-name {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--fg-dark-dim);
-}
-.price-amount {
-  font-family: var(--serif);
-  font-size: 3rem;
-  font-weight: 400;
-  color: var(--fg-dark);
-  line-height: 1.1;
-  margin-top: 8px;
-}
-.price-period {
-  font-family: var(--sans);
-  font-size: 0.85rem;
-  color: var(--fg-dark-dim);
-}
-.price-desc {
-  font-size: 0.88rem;
-  color: var(--fg-dark-dim);
-  margin-top: 8px;
-  margin-bottom: 28px;
-}
-.price-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.price-list li {
-  font-size: 0.85rem;
-  color: var(--fg-dark);
-  line-height: 1.4;
-  padding-left: 20px;
-  position: relative;
-}
-.price-list li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: var(--green);
-  font-weight: 600;
-}
-.price-list li.off { color: var(--fg-dark-dim); opacity: 0.45; }
-.price-list li.off::before { content: '·'; color: var(--fg-dark-dim); }
-.price-btn {
-  display: block;
-  width: 100%;
-  text-align: center;
-  padding: 14px;
-  border-radius: 100px;
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 0.88rem;
-  border: none;
-  cursor: pointer;
-  transition: opacity 0.45s var(--ease-out);
-  text-decoration: none;
-}
-.price-btn:hover { opacity: 0.85; }
-.price-btn-fill { background: var(--green); color: var(--white); }
-.price-btn-line { background: transparent; color: var(--fg-dark); border: 1px solid #D2CDC4; }
-
 /* ===== FAQ ===== */
 .faq-list {
   max-width: 680px;
@@ -1032,6 +935,7 @@ body { font-size: 16px; }
   .final-band .final { background: rgba(10, 10, 8, 0.9); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
+.feature.feature-wide { grid-column: 1 / -1; }
 /* ===== EXPLODED VIEW ===== */
 /* --p runs from 0 (assembled) to 1 (apart) as the section scrolls; it stays 1 without script */
 .explode { --p: 1; --nav-h: 78px; height: 340svh; overflow-x: clip; }
@@ -1134,7 +1038,6 @@ body { font-size: 16px; }
     <div class="nav-right">
       <a href="#features">Features</a>
       <a href="#demo">Try Miso</a>
-      <a href="#pricing">Pricing</a>
       <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="nav-dl">Download</a>
     </div>
   </div>
@@ -1317,7 +1220,12 @@ body { font-size: 16px; }
       <div class="feature">
         <img class="feature-icon" src="/assets/weekly/f-plan.png" alt="" width="76" height="76" loading="lazy">
         <h3>Planning and Insights</h3>
-        <p>Plan meals on your weekly calendar. Track calories and macros. With Pro, see where your food budget goes.</p>
+        <p>Plan meals on your weekly calendar. With Pro, see where your food budget goes.</p>
+      </div>
+      <div class="feature feature-wide">
+        <img class="feature-icon" src="/assets/weekly/f-calorie.png" alt="" width="76" height="76" loading="lazy">
+        <h3>Calorie tracker</h3>
+        <p>Snap a photo of your meal and Miso estimates the calories and macros. You can also add food by barcode or by hand, set a daily goal and follow your weekly trend. Part of Fridzo Pro.</p>
       </div>
     </div>
   </div>
@@ -1394,49 +1302,6 @@ body { font-size: 16px; }
   </div>
 </div>
 
-<!-- PRICING (warm) -->
-<div id="pricing" class="band warm section-gap">
-  <div class="band-inner">
-    <div class="label">Pricing</div>
-    <h2 class="heading heading-dark">Start free.<br>Upgrade when you cook more.</h2>
-    <p class="sub dim">Pantry tracking is free. Pro gives you far more Miso, plus calorie and spend tracking.</p>
-    <div class="pricing-grid">
-      <div class="price-card">
-        <div class="price-name">Free Plan</div>
-        <div class="price-amount">$0</div>
-        <div class="price-desc">Essential pantry tracking for everyone.</div>
-        <ul class="price-list">
-          <li>Full pantry management</li>
-          <li>Food expiry alerts and notifications</li>
-          <li>Weekly meal calendar</li>
-          <li>Barcode scanning into your pantry</li>
-          <li>Smart grocery shopping list</li>
-          <li>3 Miso messages a day</li>
-          <li>150 receipt scans a month</li>
-          <li class="off">Calorie tracking</li>
-          <li class="off">Spend tracking</li>
-        </ul>
-        <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="price-btn price-btn-line">Download free</a>
-      </div>
-      <div class="price-card pop">
-        <span class="price-pop-label">Pro</span>
-        <div class="price-name">Fridzo Pro</div>
-        <div class="price-amount">$9.99 <span class="price-period">/ month</span></div>
-        <div class="price-desc">More Miso, nutrition and spending. Cancel anytime.</div>
-        <ul class="price-list">
-          <li>Everything in Free</li>
-          <li>500 Miso messages a month</li>
-          <li>Calorie and macro tracking</li>
-          <li>Spend tracking</li>
-          <li>Pantry nutrition breakdown</li>
-          <li>All achievements</li>
-        </ul>
-        <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="price-btn price-btn-fill">Get Fridzo Pro</a>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- FAQ (dark) -->
 <div class="band section-gap">
   <div class="band-inner">
@@ -1445,7 +1310,7 @@ body { font-size: 16px; }
     <div class="faq-list">
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is Fridzo really free to use?</button>
-        <div class="faq-a">Yes. Pantry management, expiry alerts, the meal calendar, barcode scanning, the shopping list and 3 Miso messages a day and 150 receipt scans a month are free. Fridzo Pro ($9.99 a month) adds 500 Miso messages a month, calorie tracking, spend tracking and pantry nutrition.</div>
+        <div class="faq-a">Yes. Pantry management, expiry alerts, the meal calendar, barcode scanning, the shopping list and 3 Miso messages a day and 150 receipt scans a month are free. Fridzo Pro adds 500 Miso messages a month, calorie tracking, spend tracking and pantry nutrition.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is Miso and how does it create recipes?</button>
