@@ -1496,11 +1496,12 @@ $('sub-form').addEventListener('submit', async event => {
 
 setTitle($('dish-title').innerText.replace(/\s+/g, ' '));
 
-// start the choreography once the photo and fonts are ready, or after 1.5s at most
+// start the choreography once this week's dish has replaced the built-in one and its
+// photo and the fonts are ready, or after 2.5s at most (slow connection: built-in dish shows)
 const root = document.documentElement;
 Promise.race([
-  Promise.all([$('dish-img').decode().catch(() => {}), document.fonts ? document.fonts.ready : 0]),
-  new Promise(done => setTimeout(done, 1500))
+  loadDishes().then(() => Promise.all([$('dish-img').decode().catch(() => {}), document.fonts ? document.fonts.ready : 0])),
+  new Promise(done => setTimeout(done, 2500))
 ]).then(() => requestAnimationFrame(() => root.classList.add('ready')));
 
 // sections rise as they enter; a grid reveals its children one after another
@@ -1534,7 +1535,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   spread();
 }
 
-loadDishes();
 </script>
 </body>
 </html>
