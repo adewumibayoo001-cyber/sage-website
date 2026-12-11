@@ -1059,7 +1059,7 @@ body { font-size: 16px; }
       </div>
     </div>
     <div class="issue-meta">
-      <span id="dish-week">30 Nov to 6 Dec</span>
+      <span id="dish-week" hidden></span>
       <span id="dish-cuisine">West African</span>
       <span>Android on Google Play</span>
     </div>
@@ -1423,6 +1423,7 @@ function showDishes(dishes) {
   $('dish-img').src = imageUrl(now.image_path);
   $('dish-img').alt = now.title;
   $('dish-week').textContent = weekLabel(now.week_start);
+  $('dish-week').hidden = false;
   $('dish-cuisine').textContent = now.cuisine;
 
   $('dish-tips').replaceChildren(...(now.tips || []).map(tip => {
