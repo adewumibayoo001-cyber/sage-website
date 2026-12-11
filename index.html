@@ -1124,7 +1124,7 @@ body { font-size: 16px; }
 <section class="explode" id="inside" aria-labelledby="inside-title">
   <div class="explode-stage">
     <div class="explode-head">
-      <div class="label" id="inside-kicker">From a past week</div>
+      <div class="label" id="inside-kicker">How it's cooked</div>
       <h2 class="heading heading-white" id="inside-title">Inside Smoky Jollof Rice</h2>
       <p class="sub">Scroll to take it apart and put it back.</p>
     </div>
@@ -1445,8 +1445,6 @@ function showDishes(dishes) {
   if (tag) tag.hidden = now.spotlight_name !== 'Cameroon pepper';
 
   $('archive').hidden = past.length === 0;
-  // the exploded view is of the jollof; call it last week's only while it is
-  $('inside-kicker').textContent = past[0] && past[0].title === 'Smoky Jollof Rice' ? "Last week's dish" : 'From the archive';
   $('archive-grid').replaceChildren(...past.map(dish => {
     const card = el('div', 'archive-card');
     const img = el('img', 'archive-thumb');
