@@ -6,9 +6,10 @@
 <title>Fridzo | Smart Pantry Management & Miso AI Chef App</title>
 <meta name="description" content="Know what you have. Decide what to cook. Waste less. Fridzo tracks your pantry, manages expiry dates, plans meals, and lets Miso, your AI chef, create recipes from what you own. Free for Android.">
 <link rel="canonical" href="https://www.fridzo.app">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#0A0A08">
 <meta name="google-site-verification" content="google2fd8c1add50f5230">
 <meta property="og:type" content="website">
@@ -682,7 +683,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   flex-shrink: 0;
   transition: transform 0.45s var(--ease-out);
 }
-.faq-item.open .faq-q::after { content: '−'; }
+
 .faq-a {
   display: none;
   padding-bottom: 22px;
@@ -1027,6 +1028,110 @@ body { font-size: 16px; }
   .explode { height: auto; padding-block: 64px; }
   .explode-stage { position: static; height: 900px; }
 }
+
+/* ===== PREMIUM BUTTONS AND MICRO-INTERACTIONS ===== */
+/* Premium button: top light, bottom shade, contact shadow, glow */
+.btn-primary, .nav-dl, .sub-form button {
+  --lift-top: rgba(255, 255, 255, 0.38);
+  --shade: rgba(0, 0, 0, 0.28);
+  --glow: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 var(--lift-top), inset 0 -2px 0 var(--shade), 0 1px 2px rgba(0, 0, 0, 0.55), 0 8px 22px var(--glow);
+}
+.btn-primary { --lift-top: #fff; --shade: rgba(0, 0, 0, 0.14); --glow: rgba(255, 255, 255, 0.14); }
+.nav-dl { --glow: rgba(110, 160, 55, 0.3); }
+.sub-form button { --lift-top: rgba(255, 255, 255, 0.45); --shade: rgba(0, 0, 0, 0.2); --glow: rgba(184, 150, 90, 0.32); }
+.btn-primary, .btn-ghost, .nav-dl { transition-property: opacity, transform, border-color, color, box-shadow; }
+.btn-primary:hover, .nav-dl:hover, .sub-form button:hover { opacity: 1; }
+.btn-primary:hover { --glow: rgba(255, 255, 255, 0.3); }
+.nav-dl:hover { --glow: rgba(125, 185, 60, 0.5); }
+.sub-form button:hover { --glow: rgba(184, 150, 90, 0.55); transform: translateY(-2px); }
+.btn-primary:active, .nav-dl:active, .sub-form button:active {
+  transform: translateY(1px);
+  --glow: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 var(--lift-top), inset 0 -1px 0 var(--shade), 0 0 1px rgba(0, 0, 0, 0.6), 0 3px 10px var(--glow);
+}
+.nav-dl:active { --glow: rgba(110, 160, 55, 0.2); }
+.sub-form button:active { --glow: rgba(184, 150, 90, 0.22); }
+
+/* Arrow relay: the arrow leaves to the right and a new one arrives from the left */
+.ar { position: relative; display: inline-block; flex-shrink: 0; width: 1.05em; height: 1.05em; overflow: hidden; }
+.ar svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ar svg + svg { transform: translateX(-170%); }
+@media (hover: hover) {
+  .ar svg { transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1); }
+  .btn-primary:hover .ar svg:first-child { transform: translateX(170%); }
+  .btn-primary:hover .ar svg + svg { transform: none; }
+}
+
+/* Letter roll on the nav links */
+.nav-right a[data-lr] { display: inline-block; }
+@media (max-width: 600px) { .nav-right a[data-lr] { display: none; } }
+.nav-right a[data-lr] .l { display: inline-block; height: 1.25em; overflow: hidden; vertical-align: top; }
+.nav-right a[data-lr] .in { display: block; }
+.nav-right a[data-lr] .in b { display: block; height: 1.25em; line-height: 1.25em; font-weight: inherit; }
+@media (hover: hover) {
+  .nav-right a[data-lr] .in { transition: transform 0.38s cubic-bezier(0.7, 0, 0.2, 1); transition-delay: calc(var(--i) * 28ms); }
+  .nav-right a[data-lr]:hover .in, .nav-right a[data-lr]:focus-visible .in { transform: translateY(-50%); }
+}
+
+/* Tracing outline on the secondary hero button */
+.btn-ghost { position: relative; }
+.btn-ghost .trace { position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
+.btn-ghost .trace rect { x: 0.75px; y: 0.75px; width: calc(100% - 1.5px); height: calc(100% - 1.5px); rx: 25.4px; ry: 25.4px; fill: none; stroke: #8DBF4A; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+@media (hover: hover) {
+  .btn-ghost .trace rect { transition: stroke-dashoffset 0.7s var(--ease-out); }
+  .btn-ghost:hover .trace rect, .btn-ghost:focus-visible .trace rect { stroke-dashoffset: 0; }
+}
+
+/* Lift and tilt on past-dish cards (the tilt itself is set by script for a mouse) */
+.archive-card { transition: transform 0.25s ease-out; will-change: transform; }
+@media (hover: none) { .archive-card:active { transform: translateY(-3px) scale(0.985); } }
+
+/* Send button: the plane flies off, a spinner, then a tick */
+.sub-form button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 11.5rem; transition: opacity 0.45s var(--ease-out), transform 0.2s, box-shadow 0.3s; }
+.sub-form .ic { position: relative; flex-shrink: 0; width: 1.05em; height: 1.05em; }
+.sub-form .ic svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.sub-form .ic .i-send { opacity: 1; transition: opacity 0.3s; }
+.sub-form .ic .i-load { transition: opacity 0.2s; animation: spin 0.8s linear infinite; }
+.sub-form .ic .i-check { transform: scale(0.4); transition: opacity 0.2s, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.sub-form button[data-s="sending"] .ic .i-send { transform: translate(1.9em, -1.2em); opacity: 0; transition: transform 0.55s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.3s 0.2s; }
+.sub-form button[data-s="sending"] .ic .i-load { opacity: 1; }
+.sub-form button[data-s="sent"] .ic .i-send { opacity: 0; }
+.sub-form button[data-s="sent"] .ic .i-check { opacity: 1; transform: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Selection hop on the demo pills */
+.pill::after {
+  content: ''; flex-shrink: 0; width: 0; height: 12px; margin-left: -8px; opacity: 0; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 12px no-repeat;
+  transition: width 0.3s var(--ease-out), opacity 0.3s, margin 0.3s var(--ease-out);
+}
+.pill.on::after { width: 12px; margin-left: 0; opacity: 1; }
+.pill.hop { animation: pill-hop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes pill-hop { 0% { transform: none; } 40% { transform: translateY(-9px) scale(1.06); } 100% { transform: none; } }
+
+/* Plus to cross on the questions */
+.faq-q::after { display: inline-block; line-height: 1; font-size: 1.35rem; transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), color 0.3s; }
+.faq-item.open .faq-q::after { content: '+'; transform: rotate(135deg); color: var(--accent); }
+
+/* Pen underline on footer links and the small Privacy link */
+.footer-links a, .form-note a { position: relative; display: inline-block; }
+.footer-links a::after, .form-note a::after {
+  content: ''; position: absolute; left: -1px; right: -1px; bottom: -5px; height: 6px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5C9 1.5 17 6.5 29 3.5S49 2.5 59 4.5' fill='none' stroke='%23B8965A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+}
+@media (hover: hover) {
+  .footer-links a::after, .form-note a::after { transition: clip-path 0.5s var(--ease-out); }
+}
+.footer-links a:hover::after, .footer-links a:focus-visible::after, .form-note a:hover::after, .form-note a:focus-visible::after { clip-path: inset(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ar svg, .nav-right a[data-lr] .in, .btn-ghost .trace rect, .archive-card, .pill::after, .faq-q::after,
+  .footer-links a::after, .form-note a::after, .sub-form .ic svg { transition: none !important; }
+  .pill.hop, .sub-form .ic .i-load { animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -1034,10 +1139,10 @@ body { font-size: 16px; }
 <!-- NAV -->
 <nav class="nav band">
   <div class="band-inner">
-    <a href="#" class="nav-logo"><img src="/assets/weekly/logo.png" alt="" width="30" height="30">Fridzo</a>
+    <a href="#" class="nav-logo"><img src="/assets/weekly/logo.png?v=2" alt="" width="30" height="30">Fridzo</a>
     <div class="nav-right">
-      <a href="#features">Features</a>
-      <a href="#demo">Try Miso</a>
+      <a href="#features" data-lr>Features</a>
+      <a href="#demo" data-lr>Try Miso</a>
       <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="nav-dl">Download</a>
     </div>
   </div>
@@ -1054,8 +1159,8 @@ body { font-size: 16px; }
       <h1 id="dish-title">Smoky<br>Jollof Rice</h1>
       <p class="hero-body" id="dish-desc">The party-starter that fills a room with its aroma before the first spoon hits the plate. Here's how to nail the smoky base at home.</p>
       <div class="hero-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="btn-primary">Get Fridzo free</a>
-        <a href="#subscribe" class="btn-ghost">Get weekly dishes</a>
+        <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="btn-primary">Get Fridzo free<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a href="#subscribe" class="btn-ghost">Get weekly dishes<svg class="trace" aria-hidden="true"><rect pathLength="1"/></svg></a>
       </div>
     </div>
     <div class="issue-meta">
@@ -1112,7 +1217,7 @@ body { font-size: 16px; }
       <p class="sub" style="color: var(--fg-dim);">One email a week. One dish. A few tips that actually help.</p>
       <form class="sub-form" id="sub-form">
         <input type="email" id="sub-email" aria-label="Email address" placeholder="your@email.com" required autocomplete="email">
-        <button type="submit">Subscribe</button>
+        <button type="submit"><span class="lbl">Subscribe</span><span class="ic" aria-hidden="true"><svg class="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14L21 3M21 3l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1L21 3"/></svg><svg class="i-load" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span></button>
       </form>
       <p class="form-note" id="sub-note" role="status"></p>
       <p class="form-note">We use your email only for the weekly dish. <a href="/privacy"><u>Privacy</u></a></p>
@@ -1340,7 +1445,7 @@ body { font-size: 16px; }
       <h2 class="heading heading-white">Ready to take control<br>of your kitchen?</h2>
       <p class="sub" style="color: var(--fg); text-align: center;">Download Fridzo free for Android. An iPhone version is in development.</p>
       <div class="final-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="btn-primary">Download on Google Play</a>
+        <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="btn-primary">Download on Google Play<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
     </div>
   </div>
@@ -1470,12 +1575,22 @@ async function loadDishes() {
   }
 }
 
+const SEND_LABELS = { idle: 'Subscribe', sending: 'Sending', sent: 'Check your inbox', error: 'Try again' };
+let sendTimer;
+function setSend(btn, state) {
+  clearTimeout(sendTimer);
+  btn.dataset.s = state;
+  btn.querySelector('.lbl').textContent = SEND_LABELS[state];
+  if (state === 'sent' || state === 'error') sendTimer = setTimeout(() => setSend(btn, 'idle'), 3500);
+}
+
 $('sub-form').addEventListener('submit', async event => {
   event.preventDefault();
   const input = $('sub-email');
   const button = event.target.querySelector('button');
   const note = $('sub-note');
   button.disabled = true;
+  setSend(button, 'sending');
   note.textContent = 'Signing you up...';
   try {
     const res = await fetch(SB_URL + '/rest/v1/rpc/subscribe_weekly_dish', {
@@ -1486,8 +1601,10 @@ $('sub-form').addEventListener('submit', async event => {
     if (!res.ok) throw new Error(res.status);
     note.textContent = 'New to the list? Check your inbox to confirm.';
     input.value = '';
+    setSend(button, 'sent');
   } catch (e) {
     note.textContent = 'Sign-up did not go through. Please try again.';
+    setSend(button, 'error');
   }
   button.disabled = false;
 });
@@ -1533,6 +1650,55 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   spread();
 }
 
+// letter roll on the nav links: each letter rolls up in turn on hover
+document.querySelectorAll('a[data-lr]').forEach(link => {
+  const text = link.textContent;
+  link.setAttribute('aria-label', text);
+  link.textContent = '';
+  [...text].forEach((ch, i) => {
+    const slot = document.createElement('span');
+    slot.className = 'l';
+    slot.setAttribute('aria-hidden', 'true');
+    const inner = document.createElement('span');
+    inner.className = 'in';
+    inner.style.setProperty('--i', i);
+    for (let k = 0; k < 2; k++) {
+      const b = document.createElement('b');
+      b.textContent = ch === ' ' ? '\u00a0' : ch;
+      inner.append(b);
+    }
+    slot.append(inner);
+    link.append(slot);
+  });
+});
+
+// past-dish cards lift and tilt toward a mouse; the grid is rebuilt when dishes load, so listen on it
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const grid = $('archive-grid');
+  grid.addEventListener('mousemove', event => {
+    const card = event.target.closest('.archive-card');
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    card.style.transform = 'perspective(700px) translateY(-6px) rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 10).toFixed(2) + 'deg)';
+  });
+  grid.addEventListener('mouseout', event => {
+    const card = event.target.closest('.archive-card');
+    if (card && !card.contains(event.relatedTarget)) card.style.transform = '';
+  });
+}
+
+// a chosen demo pill hops once (the tick slides in with CSS)
+document.addEventListener('click', event => {
+  const pill = event.target.closest('.pill');
+  if (!pill) return;
+  pill.classList.remove('hop');
+  if (pill.classList.contains('on')) {
+    void pill.offsetWidth;
+    pill.classList.add('hop');
+  }
+});
 </script>
 </body>
 </html>
