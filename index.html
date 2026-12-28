@@ -46,6 +46,8 @@
     "Miso AI Chef recipes",
     "Barcode and receipt scanning",
     "Weekly meal planning",
+    "Today's Picks meal ideas matched to the time of day",
+    "Cooking a dish updates your pantry",
     "Shopping list",
     "Calorie, macro and spend tracking with Pro"
   ]
@@ -750,11 +752,11 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
 .spotlight-photo { width: 168px; height: 168px; border-radius: 16px; object-fit: cover; }
 .archive-thumb { display: block; height: auto; object-fit: cover; }
 .feature-icon { width: 76px; height: 76px; object-fit: contain; }
-.feature-icon.miso { border-radius: 50%; background: #E9EFE0; object-fit: cover; object-position: top; }
+.feature-icon.miso { border-radius: 24%; background: #E4F1DC; object-fit: cover; }
 .pill { display: inline-flex; align-items: center; gap: 8px; }
 .pill img { width: 26px; height: 26px; object-fit: contain; }
 .recipe-miso { display: flex; align-items: center; gap: 10px; }
-.recipe-miso img { width: 36px; height: 36px; border-radius: 50%; background: #E9EFE0; object-fit: cover; object-position: top; }
+.recipe-miso img { width: 36px; height: 36px; border-radius: 24%; background: #E4F1DC; object-fit: cover; }
 .final-band { background: var(--bg) url("/assets/weekly/flatlay.jpg") center / cover no-repeat; }
 .final-band .final { min-height: 520px; justify-content: center; text-shadow: 0 2px 18px rgba(0,0,0,0.9); }
 .form-note { font-size: 0.8rem; color: var(--fg-dim); min-height: 1.4em; }
@@ -1029,6 +1031,79 @@ body { font-size: 16px; }
   .explode-stage { position: static; height: 900px; }
 }
 
+
+/* ===== BENEFITS ===== */
+.benefits-band { background: var(--bg-elevated); border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.benefits-grid { display: grid; gap: 44px 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 56px; }
+.benefit { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 22px; }
+.benefit h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; color: var(--white); line-height: 1.2; margin-bottom: 10px; text-wrap: balance; }
+.benefit p { font-size: 0.95rem; line-height: 1.65; color: #A9A69E; max-width: 40ch; }
+.benefits-pro { margin-top: 56px; font-size: 0.92rem; line-height: 1.6; color: #A9A69E; max-width: 62ch; }
+.benefits-pro span { color: var(--accent); font-weight: 600; letter-spacing: 0.04em; margin-right: 4px; }
+@media (max-width: 700px) { .benefits-grid { gap: 36px; margin-top: 40px; } .benefits-pro { margin-top: 40px; } }
+
+
+/* ===== PHOTOS: HOW IT WORKS + SIGN-UP ===== */
+.step-media { position: relative; display: block; overflow: hidden; border-radius: 14px; margin-bottom: 6px; aspect-ratio: 1; background: var(--bg-elevated); }
+.step-media::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(184, 150, 90, 0); transition: box-shadow 0.5s var(--ease-out); }
+.step-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out), filter 0.6s var(--ease-out); }
+.step h4 { transition: color 0.4s var(--ease-out); }
+@media (max-width: 699px) {
+  .step { display: grid; grid-template-columns: 96px 1fr; column-gap: 18px; row-gap: 4px; align-items: start; }
+  .step-media { grid-row: 1 / span 2; width: 96px; height: 96px; margin: 0; border-radius: 12px; }
+  .step h4 { align-self: end; }
+  .step p { font-size: 0.9rem; }
+}
+.subscribe-grid { display: grid; gap: 40px; }
+.subscribe-photo { position: relative; margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7); }
+.subscribe-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 70% center; transition: transform 1.6s var(--ease-out), filter 0.6s var(--ease-out); }
+.subscribe-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(184, 150, 90, 0), inset 0 0 70px rgba(184, 150, 90, 0); transition: box-shadow 0.7s var(--ease-out); }
+/* the photo settles into place as it scrolls in */
+.subscribe-photo.rv:not(.in) img { transform: scale(1.08); }
+/* typing in the email box brightens the photo; a successful sign-up rings it in gold */
+.subscribe-grid:has(#sub-email:focus) .subscribe-photo img { filter: brightness(1.14) saturate(1.08); }
+.subscribe-grid:has(button[data-s="sent"]) .subscribe-photo img { transform: scale(1.04); filter: brightness(1.1) saturate(1.1); }
+.subscribe-grid:has(button[data-s="sent"]) .subscribe-photo::after { box-shadow: inset 0 0 0 1px rgba(184, 150, 90, 0.75), inset 0 0 70px rgba(184, 150, 90, 0.28); }
+@media (min-width: 860px) {
+  .subscribe-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
+  .subscribe-grid .subscribe-inner { margin: 0; align-items: flex-start; text-align: left; max-width: 460px; }
+  .subscribe-grid .subscribe-inner .sub { text-align: left; }
+  .subscribe-grid .sub-form { max-width: 420px; }
+}
+/* benefits: a gold line draws across the top of the one you point at */
+.benefit { position: relative; }
+.benefit::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease-out); }
+.benefit h3 { transition: color 0.4s var(--ease-out), transform 0.5s var(--ease-out); }
+@media (hover: hover) {
+  .step:hover .step-img { transform: scale(1.07); filter: brightness(1.08); }
+  .step:hover .step-media::after { box-shadow: inset 0 0 0 1px rgba(184, 150, 90, 0.7); }
+  .step:hover h4 { color: var(--accent); }
+  .benefit:hover::before { transform: scaleX(1); }
+  .benefit:hover h3 { color: var(--accent); transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-img, .step-media::after, .step h4, .subscribe-photo img, .subscribe-photo::after, .benefit::before, .benefit h3 { transition: none !important; transform: none !important; }
+}
+
+
+/* ===== MONEY ===== */
+.money-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 48px; }
+.money-card { position: relative; background: var(--bg-warm-subtle); border-radius: 16px; padding: 30px 28px 32px; overflow: hidden; }
+.money-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease-out); }
+.money-card h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; color: var(--fg-dark); line-height: 1.2; margin-bottom: 10px; text-wrap: balance; }
+.money-card p { font-size: 0.95rem; line-height: 1.65; color: var(--fg-dark-dim); }
+.money-tip { margin: 28px 0 0; max-width: 640px; background: #fff; border-radius: 16px; border-left: 3px solid var(--accent); padding: 26px 30px 24px; }
+.money-tip-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7A5C28; margin-bottom: 12px; }
+.money-tip blockquote { margin: 0; font-family: var(--serif); font-size: 1.5rem; line-height: 1.35; color: var(--fg-dark); text-wrap: balance; }
+.money-tip figcaption { margin-top: 12px; font-size: 0.82rem; color: var(--fg-dark-dim); }
+.money-note { margin-top: 28px; font-size: 0.92rem; line-height: 1.6; color: var(--fg-dark-dim); max-width: 62ch; }
+.money-feature { margin-top: 28px; max-width: 640px; }
+.money-feature .money-tip { margin: 0; max-width: none; }
+.money-feature .money-note { margin-top: 20px; }
+@media (hover: hover) { .money-card:hover::before { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .money-card::before { transition: none !important; } }
+@media (max-width: 700px) { .money-grid { margin-top: 36px; } .money-tip blockquote { font-size: 1.3rem; } }
+
 /* ===== PREMIUM BUTTONS AND MICRO-INTERACTIONS ===== */
 /* Premium button: top light, bottom shade, contact shadow, glow */
 .btn-primary, .nav-dl, .sub-form button {
@@ -1211,6 +1286,7 @@ body { font-size: 16px; }
 <!-- SUBSCRIBE (dark) -->
 <div id="subscribe" class="band section-gap">
   <div class="band-inner">
+    <div class="subscribe-grid">
     <div class="subscribe-inner">
       <div class="label">Weekly Delivery</div>
       <h2 class="heading heading-white">Get the dish<br>every Monday</h2>
@@ -1221,6 +1297,10 @@ body { font-size: 16px; }
       </form>
       <p class="form-note" id="sub-note" role="status"></p>
       <p class="form-note">We use your email only for the weekly dish. <a href="/privacy"><u>Privacy</u></a></p>
+    </div>
+    <figure class="subscribe-photo">
+      <img src="/assets/weekly/subscribe-monday.webp?v=2" alt="A plate of spiced chicken and rice with a coffee on a quiet Monday morning table" width="1100" height="733" loading="lazy" decoding="async">
+    </figure>
     </div>
   </div>
 </div>
@@ -1313,7 +1393,7 @@ body { font-size: 16px; }
         <p>Organise groceries across Pantry, Fridge, and Freezer with quantities, units, and expiry dates. Ingredient pictures make your shelves easy to read.</p>
       </div>
       <div class="feature">
-        <img class="feature-icon miso" src="/assets/weekly/miso.png" alt="" width="76" height="76" loading="lazy">
+        <img class="feature-icon miso" src="/assets/weekly/chat-icon.webp?v=1" alt="" width="76" height="76" loading="lazy">
         <h3>Miso AI Chef</h3>
         <p>Never stare into the fridge wondering what to eat. Miso generates step-by-step recipes matched to what you already have.</p>
       </div>
@@ -1333,6 +1413,41 @@ body { font-size: 16px; }
         <p>Snap a photo of your meal and Miso estimates the calories and macros. You can also add food by barcode or by hand, set a daily goal and follow your weekly trend. Part of Fridzo Pro.</p>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- BENEFITS (dark, lifted) -->
+<div id="benefits" class="band section-gap benefits-band">
+  <div class="band-inner">
+    <div class="label">What you get</div>
+    <h2 class="heading heading-white">What Fridzo does<br>for you every week</h2>
+    <div class="benefits-grid">
+      <div class="benefit">
+        <h3>Waste less food</h3>
+        <p>You get an alert 3 days before something expires, and your Home screen shows what to use up first.</p>
+      </div>
+      <div class="benefit">
+        <h3>Never wonder what to cook</h3>
+        <p>Today's Picks gives you 10 meal ideas matched to the time of day. Ask Miso and it writes the recipe from what you already have.</p>
+      </div>
+      <div class="benefit">
+        <h3>Know what to buy before you shop</h3>
+        <p>Every dish lists its ingredients and shows which ones are already in your pantry, so you only buy what is missing.</p>
+      </div>
+      <div class="benefit">
+        <h3>A pantry that keeps itself current</h3>
+        <p>Mark a dish as cooked and Fridzo takes the ingredients you used out of your pantry. Your cooked dishes stay in a history.</p>
+      </div>
+      <div class="benefit">
+        <h3>Habits that stick</h3>
+        <p>Optional reminders for breakfast, lunch and dinner, a daily tip from Miso, and streaks and badges for the habits you build.</p>
+      </div>
+      <div class="benefit">
+        <h3>Built around your goals</h3>
+        <p>Pick a goal such as eating healthier, cutting food waste or spending less. Add your allergies and a calorie target, and Miso keeps them in mind when it suggests meals.</p>
+      </div>
+    </div>
+    <p class="benefits-pro"><span>Fridzo Pro</span> adds calorie and macro tracking, spending insights from your receipts, pantry nutrition and 500 Miso messages a month.</p>
   </div>
 </div>
 
@@ -1366,7 +1481,7 @@ body { font-size: 16px; }
           <li>Heat skillet with butter over medium-high heat. Sear salmon 4 mins per side.</li>
           <li>Add fresh spinach to pan edges, toss for 90 seconds until bright and tender.</li>
         </ul>
-        <div class="recipe-miso"><img src="/assets/weekly/miso.png" alt="" width="36" height="36" loading="lazy">Miso, your AI chef</div>
+        <div class="recipe-miso"><img src="/assets/weekly/chat-icon.webp?v=1" alt="" width="36" height="36" loading="lazy">Miso, your AI chef</div>
       </div>
     </div>
   </div>
@@ -1379,30 +1494,61 @@ body { font-size: 16px; }
     <h2 class="heading heading-white">From store to plate</h2>
     <div class="steps">
       <div class="step">
-        <div class="step-dot"></div>
+        <span class="step-media"><img class="step-img" src="/assets/weekly/step-1-scan.webp?v=2" alt="A grocery shop unpacked on a dark counter: a paper bag, tomatoes, coriander, eggs and bread" width="560" height="560" loading="lazy" decoding="async"></span>
         <h4>Scan your shop</h4>
         <p>Scan a barcode, pick Fridge, Pantry or Freezer, and move it into your pantry.</p>
       </div>
       <div class="step">
-        <div class="step-dot"></div>
+        <span class="step-media"><img class="step-img" src="/assets/weekly/step-2-organise.webp?v=2" alt="An open fridge with shelves of jars, eggs, greens, tomatoes and milk" width="560" height="560" loading="lazy" decoding="async"></span>
         <h4>Organise</h4>
         <p>Items sort into fridge, pantry, and freezer with expiry countdowns.</p>
       </div>
       <div class="step">
-        <div class="step-dot"></div>
+        <span class="step-media"><img class="step-img" src="/assets/weekly/step-3-miso.webp?v=2" alt="Chicken and vegetables stir-frying in a cast iron pan" width="560" height="560" loading="lazy" decoding="async"></span>
         <h4>Ask Miso</h4>
         <p>Get recipes matched to ingredients approaching their expiry dates.</p>
       </div>
       <div class="step">
-        <div class="step-dot"></div>
+        <span class="step-media"><img class="step-img" src="/assets/weekly/step-4-plan.webp?v=2" alt="Five meal prep containers, each holding a different cooked dinner" width="560" height="560" loading="lazy" decoding="async"></span>
         <h4>Plan meals</h4>
-        <p>Schedule dinners on your weekly calendar, and let Miso suggest what to buy.</p>
+        <p>Save Miso's dishes. Fridzo shows what you already have and updates your pantry when you cook.</p>
       </div>
       <div class="step">
-        <div class="step-dot"></div>
+        <span class="step-media"><img class="step-img" src="/assets/weekly/step-5-waste.webp?v=2" alt="A steaming bowl of vegetable soup with bread and vegetable scraps beside it" width="560" height="560" loading="lazy" decoding="async"></span>
         <h4>Waste less</h4>
         <p>Use food before it turns and keep more of it out of the bin.</p>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- MONEY (warm) -->
+<div id="save-money" class="band warm section-gap">
+  <div class="band-inner">
+    <div class="label">Spend Smarter</div>
+    <h2 class="heading heading-dark">See where your<br>food money goes</h2>
+    <p class="sub dim">Scan a receipt and the summary turns it into a clear picture of what you spend, so you can change what you buy.</p>
+    <div class="money-grid">
+      <div class="money-card">
+        <h3>Know your total</h3>
+        <p>See what you spent this week or this month, split by category and by shop.</p>
+      </div>
+      <div class="money-card">
+        <h3>Watch prices move</h3>
+        <p>The price tracker follows the things you buy again and shows whether each one went up, came down or stayed the same.</p>
+      </div>
+      <div class="money-card">
+        <h3>Get a nudge from Miso</h3>
+        <p>Miso's money tip tells you when you paid more than you have before, when a price drops so you can stock up, and when one is rising so you can wait.</p>
+      </div>
+    </div>
+    <div class="money-feature">
+        <figure class="money-tip">
+          <div class="money-tip-label">Example of Miso's money tip</div>
+          <blockquote>You last paid 2.40 for Chicken Thighs, but you've seen it for 1.90. Worth a look next shop.</blockquote>
+          <figcaption>Amounts show in your own currency.</figcaption>
+        </figure>
+        <p class="money-note">Spending and price tracking are part of Fridzo Pro and build up from the receipts you scan. Receipt scanning itself is free.</p>
     </div>
   </div>
 </div>
