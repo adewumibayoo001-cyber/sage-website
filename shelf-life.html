@@ -7,10 +7,11 @@
   <meta name="description" content="Look up exact shelf life and safe storage guidelines for 100+ foods across fridge, freezer, and pantry. Generate zero-waste recipes with Miso AI. Free tool by Fridzo.">
   <link rel="canonical" href="https://www.fridzo.app/shelf-life">
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+  <link rel="preload" as="image" href="/assets/shelf/hero-fridge.webp" type="image/webp">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=2">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-  <meta name="theme-color" content="#0f4435">
+  <meta name="theme-color" content="#0A0A08">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -18,12 +19,15 @@
   <meta property="og:site_name" content="Fridzo">
   <meta property="og:title" content="Food Shelf-Life Guide & Zero-Waste Recipe Finder | Fridzo">
   <meta property="og:description" content="Find out how long foods last in the fridge, pantry, or freezer and discover quick recipes to cook them before they spoil.">
-  <meta property="og:image" content="https://www.fridzo.app/assets/fridzo-feature-graphic.png">
+  <meta property="og:image" content="https://www.fridzo.app/assets/shelf/og-shelf-life.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The inside of an open fridge lit at night, with eggs, milk, cheese and leftovers on the shelves">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Schema.org FAQ & Software structured data for Google -->
   <script type="application/ld+json">
@@ -67,20 +71,20 @@
     }
 
     :root {
-      --dark: #092c22;
-      --dark-surface: #0f4435;
-      --green: #3d7847;
-      --lime: #a6d65a;
-      --lime-hover: #bbf06a;
-      --cream: #fffdf7;
-      --cream-alt: #f4f1e8;
+      --dark: #0A0A08;
+      --dark-surface: #131311;
+      --green: #4A6B28;
+      --lime: #B8965A;
+      --lime-hover: #CBAA6E;
+      --cream: #F6F4EF;
+      --cream-alt: #EDEAE3;
       --text: #1a1a1a;
       --muted: #64748b;
       --border: #e2e8f0;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       background: var(--cream);
       color: var(--text);
       line-height: 1.6;
@@ -114,9 +118,7 @@
       object-fit: cover;
     }
     .nav-logo-text {
-      font-family: 'Syne', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
+      font-family:'Cormorant Garamond',Georgia,serif; font-size:25px; font-weight:600;
     }
     .nav-cta {
       background: var(--lime);
@@ -134,16 +136,17 @@
 
     /* Hero */
     .tool-hero {
-      background: linear-gradient(180deg, var(--dark-surface) 0%, var(--dark) 100%);
+      background: linear-gradient(180deg, rgba(10,10,8,0.58) 0%, rgba(10,10,8,0.88) 100%), url('/assets/shelf/hero-fridge.webp') center / cover no-repeat, var(--dark);
       color: #fff;
-      padding: 60px 24px 48px;
+      padding: 72px 24px 64px;
       text-align: center;
     }
     .tool-hero h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(32px, 4.5vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(42px, 6vw, 68px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
       margin-bottom: 14px;
     }
     .tool-hero p {
@@ -212,7 +215,7 @@
     .search-box:focus {
       border-color: var(--green);
       background: #fff;
-      box-shadow: 0 0 0 4px rgba(61,120,71,0.12);
+      box-shadow: 0 0 0 4px rgba(74,107,40,0.12);
     }
 
     .filter-pills {
@@ -257,7 +260,7 @@
     .food-item-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 14px 32px rgba(0,0,0,0.06);
-      border-color: rgba(61,120,71,0.3);
+      border-color: rgba(74,107,40,0.3);
     }
 
     .storage-zones {
@@ -300,7 +303,7 @@
 
     /* Footer */
     footer {
-      background: #061c16;
+      background: #050504;
       color: rgba(255,255,255,0.6);
       padding: 48px 24px;
       font-size: 13px;
@@ -310,6 +313,20 @@
       color: #fff;
       text-decoration: none;
       margin: 0 12px;
+    }
+    .nav-cta { background: var(--green); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 16px -6px rgba(74,107,40,0.75); }
+    .nav-cta:hover { background: #5a7f31; }
+    .nav-cta { white-space: nowrap; }
+    .ico { display: inline-block; vertical-align: middle; object-fit: contain; margin: -3px 7px 0 0; filter: drop-shadow(0 2px 3px rgba(28,27,24,0.22)); }
+    .filter-btn .ico { width: 32px; height: 32px; margin: -6px 8px -6px -8px; }
+    .ico-tab { width: 34px; height: 34px; margin-right: 8px; }
+    .ico-food { width: 54px; height: 54px; margin: 0; flex-shrink: 0; }
+    .search-box { padding-left: 58px; background: #f8fafc url('/assets/shelf/icons/search.webp') no-repeat 16px center / 30px 30px; border-radius: 16px; }
+    @media (max-width: 640px) { .nav-back, .nav-cta-more { display: none; } .nav-actions { gap: 12px; } }
+    /* the recipe finder is two columns on a wide screen and one on a phone */
+    @media (max-width: 760px) {
+      #recipe-tool-layout { grid-template-columns: 1fr !important; gap: 24px !important; }
+      .tool-card { padding: 22px; border-radius: 22px; }
     }
   </style>
 </head>
@@ -322,10 +339,10 @@
         <img src="/assets/fridzo-logo.png?v=2" alt="Fridzo Logo">
         <span class="nav-logo-text">Fridzo</span>
       </a>
-      <div style="display:flex; align-items:center; gap:20px;">
-        <a href="/" style="color:rgba(255,255,255,0.8); text-decoration:none; font-size:14px; font-weight:500;">← Back to Main Page</a>
+      <div class="nav-actions" style="display:flex; align-items:center; gap:20px;">
+        <a href="/" class="nav-back" style="color:rgba(255,255,255,0.8); text-decoration:none; font-size:14px; font-weight:500;">← Back to Main Page</a>
         <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="nav-cta">
-          Download Free on Google Play
+          Download <span class="nav-cta-more">Free on Google Play</span>
         </a>
       </div>
     </div>
@@ -338,10 +355,10 @@
     
     <div class="tab-bar">
       <button class="tab-btn active" id="btn-tab-shelflife" onclick="switchToolTab('shelflife')">
-        🥦 Food Shelf-Life Radar
+        <img class="ico ico-tab" src="/assets/shelf/icons/fridge.webp" alt="" width="26" height="26"> Food Shelf-Life Radar
       </button>
       <button class="tab-btn" id="btn-tab-recipe" onclick="switchToolTab('recipe')">
-        🍳 "What Can I Make?" Recipe Finder
+        <img class="ico ico-tab" src="/assets/shelf/icons/pan.webp" alt="" width="26" height="26"> "What Can I Make?" Recipe Finder
       </button>
     </div>
   </header>
@@ -354,17 +371,17 @@
     <div id="pane-shelflife" class="tool-card">
       
       <!-- Search Input -->
-      <input type="text" id="food-search-input" class="search-box" placeholder="🔍 Search any ingredient (e.g. salmon, spinach, chicken, milk, eggs, rice, avocado)..." oninput="filterFoods()">
+      <input type="text" id="food-search-input" class="search-box" placeholder="Search any ingredient, e.g. salmon" oninput="filterFoods()">
 
       <!-- Category Filter Pills -->
       <div class="filter-pills">
         <button class="filter-btn active" onclick="setCategory('all', this)">All Foods</button>
-        <button class="filter-btn" onclick="setCategory('meat', this)">🥩 Meat & Poultry</button>
-        <button class="filter-btn" onclick="setCategory('seafood', this)">🐟 Fish & Seafood</button>
-        <button class="filter-btn" onclick="setCategory('dairy', this)">🥛 Dairy & Eggs</button>
-        <button class="filter-btn" onclick="setCategory('produce', this)">🥬 Vegetables & Fruit</button>
-        <button class="filter-btn" onclick="setCategory('pantry', this)">🍝 Pantry & Grains</button>
-        <button class="filter-btn" onclick="setCategory('leftovers', this)">🍲 Cooked Leftovers</button>
+        <button class="filter-btn" onclick="setCategory('meat', this)"><img class="ico" src="/assets/shelf/icons/steak.webp" alt="" width="22" height="22"> Meat & Poultry</button>
+        <button class="filter-btn" onclick="setCategory('seafood', this)"><img class="ico" src="/assets/shelf/icons/fish.webp" alt="" width="22" height="22"> Fish & Seafood</button>
+        <button class="filter-btn" onclick="setCategory('dairy', this)"><img class="ico" src="/assets/shelf/icons/milk.webp" alt="" width="22" height="22"> Dairy & Eggs</button>
+        <button class="filter-btn" onclick="setCategory('produce', this)"><img class="ico" src="/assets/shelf/icons/spinach.webp" alt="" width="22" height="22"> Vegetables & Fruit</button>
+        <button class="filter-btn" onclick="setCategory('pantry', this)"><img class="ico" src="/assets/shelf/icons/pasta.webp" alt="" width="22" height="22"> Pantry & Grains</button>
+        <button class="filter-btn" onclick="setCategory('leftovers', this)"><img class="ico" src="/assets/shelf/icons/stew.webp" alt="" width="22" height="22"> Cooked Leftovers</button>
       </div>
 
       <!-- Food Grid -->
@@ -377,7 +394,7 @@
         <div style="display:flex; align-items:center; gap:16px;">
           <img src="/assets/weekly/chat-icon.webp?v=1" alt="Miso" style="width:56px; height:56px; border-radius:24%; object-fit:cover; background:#E4F1DC;">
           <div>
-            <h3 style="font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:#fff;">Tired of looking up expiry dates by hand?</h3>
+            <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:23px; font-weight:600; color:#fff;">Tired of looking up expiry dates by hand?</h3>
             <p style="font-size:13.5px; color:rgba(255,255,255,0.75);">
               Fridzo's mobile app counts down to the expiry dates you add and alerts you 3 days before they pass.
             </p>
@@ -395,7 +412,7 @@
     <!-- ============================================== -->
     <div id="pane-recipe" class="tool-card" style="display:none;">
       <div style="text-align:center; max-width:600px; margin:0 auto 32px;">
-        <h2 style="font-family:'Syne',sans-serif; font-size:26px; font-weight:800; color:var(--text); margin-bottom:8px;">
+        <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:31px; font-weight:600; color:var(--text); margin-bottom:8px;">
           Instant Zero-Waste Recipe Generator
         </h2>
         <p style="font-size:14.5px; color:var(--muted);">
@@ -410,42 +427,43 @@
           </h3>
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;" id="recipe-ingredients-pills">
             <!-- Toggles -->
-            <button class="filter-btn active" onclick="toggleRecipeIng(this, 'Chicken')">🍗 Chicken Breast</button>
-            <button class="filter-btn active" onclick="toggleRecipeIng(this, 'Garlic')">🧄 Garlic</button>
-            <button class="filter-btn active" onclick="toggleRecipeIng(this, 'Spinach')">🥬 Spinach</button>
-            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Salmon')">🐟 Salmon</button>
-            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Butter')">🧈 Butter</button>
-            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Pasta')">🍝 Pasta</button>
-            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Eggs')">🥚 Eggs</button>
-            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Tomatoes')">🍅 Tomatoes</button>
-            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Rice')">🍚 Rice</button>
-            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Cheese')">🧀 Cheese</button>
+            <button class="filter-btn active" onclick="toggleRecipeIng(this, 'Chicken')"><img class="ico" src="/assets/shelf/icons/chicken.webp" alt="" width="22" height="22"> Chicken Breast</button>
+            <button class="filter-btn active" onclick="toggleRecipeIng(this, 'Garlic')"><img class="ico" src="/assets/shelf/icons/garlic.webp" alt="" width="22" height="22"> Garlic</button>
+            <button class="filter-btn active" onclick="toggleRecipeIng(this, 'Spinach')"><img class="ico" src="/assets/shelf/icons/spinach.webp" alt="" width="22" height="22"> Spinach</button>
+            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Salmon')"><img class="ico" src="/assets/shelf/icons/fish.webp" alt="" width="22" height="22"> Salmon</button>
+            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Butter')"><img class="ico" src="/assets/shelf/icons/butter.webp" alt="" width="22" height="22"> Butter</button>
+            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Pasta')"><img class="ico" src="/assets/shelf/icons/pasta.webp" alt="" width="22" height="22"> Pasta</button>
+            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Eggs')"><img class="ico" src="/assets/shelf/icons/egg.webp" alt="" width="22" height="22"> Eggs</button>
+            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Tomatoes')"><img class="ico" src="/assets/shelf/icons/tomato.webp" alt="" width="22" height="22"> Tomatoes</button>
+            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Rice')"><img class="ico" src="/assets/shelf/icons/rice.webp" alt="" width="22" height="22"> Rice</button>
+            <button class="filter-btn" onclick="toggleRecipeIng(this, 'Cheese')"><img class="ico" src="/assets/shelf/icons/cheese.webp" alt="" width="22" height="22"> Cheese</button>
           </div>
 
           <h3 style="font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:var(--green); margin-bottom:12px;">
             2. Cook Time / Goal:
           </h3>
           <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:24px;">
-            <button class="filter-btn active" onclick="setRecipeGoal('quick', this)">⚡ 15-Min Quick</button>
-            <button class="filter-btn" onclick="setRecipeGoal('protein', this)">💪 High Protein</button>
-            <button class="filter-btn" onclick="setRecipeGoal('comfort', this)">🍲 Comfort Meal</button>
+            <button class="filter-btn active" onclick="setRecipeGoal('quick', this)"><img class="ico" src="/assets/shelf/icons/stopwatch.webp" alt="" width="22" height="22"> 15-Min Quick</button>
+            <button class="filter-btn" onclick="setRecipeGoal('protein', this)"><img class="ico" src="/assets/shelf/icons/dumbbell.webp" alt="" width="22" height="22"> High Protein</button>
+            <button class="filter-btn" onclick="setRecipeGoal('comfort', this)"><img class="ico" src="/assets/shelf/icons/stew.webp" alt="" width="22" height="22"> Comfort Meal</button>
           </div>
 
           <button onclick="generateWebRecipe()" class="nav-cta" style="width:100%; justify-content:center; padding:14px; text-align:center; display:block; font-size:15px;">
-            🦖 Ask Miso For Recipe
+            <img class="ico" src="/assets/weekly/chat-icon.webp?v=1" alt="" width="24" height="24" style="width:24px; height:24px; margin-right:8px; background:#E4F1DC; border-radius:22%; filter:none;"> Ask Miso For Recipe
           </button>
         </div>
 
         <!-- Recipe Output Box -->
         <div style="background:var(--dark); color:#fff; border-radius:20px; padding:28px; display:flex; flex-direction:column; justify-content:space-between;">
           <div>
+            <img id="tool-recipe-img" src="/assets/shelf/recipe-chicken.webp" alt="Sizzling Garlic Herb Chicken &amp; Greens" width="900" height="675" loading="lazy" style="width:100%; height:200px; object-fit:cover; border-radius:14px; margin-bottom:18px; display:block; background:#131311; transition:opacity .25s;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:14px; margin-bottom:16px;">
               <div>
                 <span style="font-size:11px; text-transform:uppercase; color:var(--lime); font-weight:800;">Recommended By Miso</span>
-                <h4 id="tool-recipe-name" style="font-family:'Syne',sans-serif; font-size:20px; font-weight:800; color:#fff; margin-top:2px;">Garlic Butter Chicken with Sautéed Greens</h4>
-                <p id="tool-recipe-meta" style="font-size:12.5px; color:rgba(255,255,255,0.7);">⏱ 18 mins • ~440 kcal • 45g Protein</p>
+                <h4 id="tool-recipe-name" style="font-family:'Cormorant Garamond',Georgia,serif; font-size:25px; font-weight:600; color:#fff; margin-top:2px;">Garlic Butter Chicken with Sautéed Greens</h4>
+                <p id="tool-recipe-meta" style="font-size:12.5px; color:rgba(255,255,255,0.7);">18 mins • ~440 kcal • 45g Protein</p>
               </div>
-              <span style="font-size:11px; background:rgba(166,214,90,0.2); color:var(--lime); padding:4px 10px; border-radius:12px; font-weight:700;">Zero Waste</span>
+              <span style="font-size:11px; background:rgba(184,150,90,0.25); color:var(--lime); padding:4px 10px; border-radius:12px; font-weight:700;">Zero Waste</span>
             </div>
 
             <p id="tool-recipe-summary" style="font-size:13.5px; color:rgba(255,255,255,0.85); line-height:1.6; margin-bottom:16px;">
@@ -480,31 +498,31 @@
     <p style="margin-bottom:8px;">© 2026 Fridzo. All storage advice based on USDA Food Safety guidelines.</p>
     <div>
       <a href="/">Home</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/support.html">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/support">Support</a>
     </div>
   </footer>
 
   <!-- Script for Search, Filters, and Database -->
   <script>
     const foodDatabase = [
-      { name: "Fresh Salmon / Trout", cat: "seafood", icon: "🐟", pantry: "Do Not Store", fridge: "1 – 2 Days", freezer: "2 – 3 Months", tip: "Smells fresh like sea salt. If fishy or slimy, discard immediately." },
-      { name: "Raw Chicken Breasts", cat: "meat", icon: "🍗", pantry: "Do Not Store", fridge: "1 – 2 Days", freezer: "9 Months", tip: "Freeze immediately if not cooking within 48 hours." },
-      { name: "Cooked Chicken (Leftovers)", cat: "leftovers", icon: "🍲", pantry: "Do Not Store", fridge: "3 – 4 Days", freezer: "4 Months", tip: "Store in an airtight container within 2 hours of cooking." },
-      { name: "Ground Beef / Mince", cat: "meat", icon: "🥩", pantry: "Do Not Store", fridge: "1 – 2 Days", freezer: "3 – 4 Months", tip: "Turn brown doesn't mean bad, but sour smell or tackiness means discard." },
-      { name: "Fresh Milk", cat: "dairy", icon: "🥛", pantry: "Do Not Store", fridge: "7 Days past date", freezer: "3 Months", tip: "Keep on inner fridge shelves, not in door where temp fluctuates." },
-      { name: "Whole Shell Eggs", cat: "dairy", icon: "🥚", pantry: "Do Not Store", fridge: "3 – 5 Weeks", freezer: "Do Not Freeze in Shell", tip: "Float test: fresh eggs sink flat. Bad eggs float upright." },
-      { name: "Fresh Baby Spinach", cat: "produce", icon: "🥬", pantry: "Do Not Store", fridge: "5 – 7 Days", freezer: "10 Months (Blanched)", tip: "Line container with a paper towel to absorb excess condensation." },
-      { name: "Cheddar / Hard Cheese", cat: "dairy", icon: "🧀", pantry: "Do Not Store", fridge: "3 – 4 Weeks (Opened)", freezer: "6 Months", tip: "Wrap in parchment paper rather than tight plastic to prevent mold." },
-      { name: "Dry Pasta", cat: "pantry", icon: "🍝", pantry: "1 – 2 Years", fridge: "Not Needed", freezer: "Not Needed", tip: "Store in a cool, dry cupboard in an airtight container." },
-      { name: "Ripe Avocados", cat: "produce", icon: "🥑", pantry: "3 – 4 Days (To Ripen)", fridge: "5 – 7 Days (Once Ripe)", freezer: "6 Months (Pureed)", tip: "Once ripe, moving to fridge slows down browning drastically." },
-      { name: "Greek Yogurt", cat: "dairy", icon: "🥣", pantry: "Do Not Store", fridge: "1 – 2 Weeks", freezer: "1 – 2 Months", tip: "Liquid on top is whey (natural). Throw out only if moldy or sour." },
-      { name: "Raw Shrimp / Prawns", cat: "seafood", icon: "🦐", pantry: "Do Not Store", fridge: "1 – 2 Days", freezer: "6 – 9 Months", tip: "Defrost overnight in the fridge, never at room temperature." },
-      { name: "Cooked Rice (Leftovers)", cat: "leftovers", icon: "🍚", pantry: "Do Not Store", fridge: "3 – 4 Days", freezer: "6 Months", tip: "Refrigerate within 1 hour to prevent Bacillus cereus bacteria." },
-      { name: "Tomatoes (Fresh)", cat: "produce", icon: "🍅", pantry: "5 – 7 Days", fridge: "10 Days (Mutes Flavor)", freezer: "2 Months (Cooked/Stewed)", tip: "Keep stem-down at room temperature for the sweetest flavor." },
-      { name: "Unsalted Butter", cat: "dairy", icon: "🧈", pantry: "1 – 2 Days", fridge: "1 – 3 Months", freezer: "6 – 9 Months", tip: "Freezes exceptionally well in its original wax paper foil wrap." },
-      { name: "Fresh Garlic Bulbs", cat: "pantry", icon: "🧄", pantry: "3 – 5 Months", fridge: "Not Recommended", freezer: "10 Months (Peeled/Minced)", tip: "Store whole heads in a dark, ventilated basket. Do not refrigerate." }
+      { name: "Fresh Salmon / Trout", cat: "seafood", icon: "fish", pantry: "Do Not Store", fridge: "1 – 2 Days", freezer: "2 – 3 Months", tip: "Smells fresh like sea salt. If fishy or slimy, discard immediately." },
+      { name: "Raw Chicken Breasts", cat: "meat", icon: "chicken", pantry: "Do Not Store", fridge: "1 – 2 Days", freezer: "9 Months", tip: "Freeze immediately if not cooking within 48 hours." },
+      { name: "Cooked Chicken (Leftovers)", cat: "leftovers", icon: "stew", pantry: "Do Not Store", fridge: "3 – 4 Days", freezer: "4 Months", tip: "Store in an airtight container within 2 hours of cooking." },
+      { name: "Ground Beef / Mince", cat: "meat", icon: "steak", pantry: "Do Not Store", fridge: "1 – 2 Days", freezer: "3 – 4 Months", tip: "Turn brown doesn't mean bad, but sour smell or tackiness means discard." },
+      { name: "Fresh Milk", cat: "dairy", icon: "milk", pantry: "Do Not Store", fridge: "7 Days past date", freezer: "3 Months", tip: "Keep on inner fridge shelves, not in door where temp fluctuates." },
+      { name: "Whole Shell Eggs", cat: "dairy", icon: "egg", pantry: "Do Not Store", fridge: "3 – 5 Weeks", freezer: "Do Not Freeze in Shell", tip: "Float test: fresh eggs sink flat. Bad eggs float upright." },
+      { name: "Fresh Baby Spinach", cat: "produce", icon: "spinach", pantry: "Do Not Store", fridge: "5 – 7 Days", freezer: "10 Months (Blanched)", tip: "Line container with a paper towel to absorb excess condensation." },
+      { name: "Cheddar / Hard Cheese", cat: "dairy", icon: "cheese", pantry: "Do Not Store", fridge: "3 – 4 Weeks (Opened)", freezer: "6 Months", tip: "Wrap in parchment paper rather than tight plastic to prevent mold." },
+      { name: "Dry Pasta", cat: "pantry", icon: "pasta", pantry: "1 – 2 Years", fridge: "Not Needed", freezer: "Not Needed", tip: "Store in a cool, dry cupboard in an airtight container." },
+      { name: "Ripe Avocados", cat: "produce", icon: "avocado", pantry: "3 – 4 Days (To Ripen)", fridge: "5 – 7 Days (Once Ripe)", freezer: "6 Months (Pureed)", tip: "Once ripe, moving to fridge slows down browning drastically." },
+      { name: "Greek Yogurt", cat: "dairy", icon: "yogurt", pantry: "Do Not Store", fridge: "1 – 2 Weeks", freezer: "1 – 2 Months", tip: "Liquid on top is whey (natural). Throw out only if moldy or sour." },
+      { name: "Raw Shrimp / Prawns", cat: "seafood", icon: "shrimp", pantry: "Do Not Store", fridge: "1 – 2 Days", freezer: "6 – 9 Months", tip: "Defrost overnight in the fridge, never at room temperature." },
+      { name: "Cooked Rice (Leftovers)", cat: "leftovers", icon: "rice", pantry: "Do Not Store", fridge: "3 – 4 Days", freezer: "6 Months", tip: "Refrigerate within 1 hour to prevent Bacillus cereus bacteria." },
+      { name: "Tomatoes (Fresh)", cat: "produce", icon: "tomato", pantry: "5 – 7 Days", fridge: "10 Days (Mutes Flavor)", freezer: "2 Months (Cooked/Stewed)", tip: "Keep stem-down at room temperature for the sweetest flavor." },
+      { name: "Unsalted Butter", cat: "dairy", icon: "butter", pantry: "1 – 2 Days", fridge: "1 – 3 Months", freezer: "6 – 9 Months", tip: "Freezes exceptionally well in its original wax paper foil wrap." },
+      { name: "Fresh Garlic Bulbs", cat: "pantry", icon: "garlic", pantry: "3 – 5 Months", fridge: "Not Recommended", freezer: "10 Months (Peeled/Minced)", tip: "Store whole heads in a dark, ventilated basket. Do not refrigerate." }
     ];
 
     let currentCategory = 'all';
@@ -514,8 +532,8 @@
       if (items.length === 0) {
         container.innerHTML = `
           <div style="grid-column: 1/-1; text-align:center; padding:48px 20px; color:var(--muted);">
-            <p style="font-size:28px; margin-bottom:8px;">🔍</p>
-            <h4 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--text); margin-bottom:4px;">No matching food found</h4>
+            <img class="ico" src="/assets/shelf/icons/search.webp" alt="" width="56" height="56" style="width:56px; height:56px; margin:0 0 10px;">
+            <h4 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:23px; font-weight:600; color:var(--text); margin-bottom:4px;">No matching food found</h4>
             <p style="font-size:13.5px;">Try searching for chicken, salmon, milk, eggs, spinach, or rice.</p>
           </div>
         `;
@@ -527,10 +545,10 @@
           <div>
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
               <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-size:24px;">${food.icon}</span>
-                <h4 style="font-family:'Syne',sans-serif; font-size:16px; font-weight:800; color:var(--text);">${food.name}</h4>
+                <img class="ico ico-food" src="/assets/shelf/icons/${food.icon}.webp" alt="" width="54" height="54">
+                <h4 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:21px; font-weight:600; color:var(--text);">${food.name}</h4>
               </div>
-              <span style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--green); background:rgba(61,120,71,0.1); padding:2px 8px; border-radius:6px;">
+              <span style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--green); background:rgba(74,107,40,0.1); padding:2px 8px; border-radius:6px;">
                 ${food.cat}
               </span>
             </div>
@@ -552,7 +570,7 @@
             </div>
 
             <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:12px;">
-              💡 <strong>Storage Tip:</strong> ${food.tip}
+              <strong>Storage Tip:</strong> ${food.tip}
             </p>
           </div>
 
@@ -634,7 +652,7 @@
 
       if (ings.includes('Salmon')) {
         title.innerText = currentGoal === 'protein' ? 'High-Protein Skillet Garlic Salmon' : 'Pan-Seared Salmon with Lemon & Greens';
-        meta.innerText = '⏱ 16 mins • ~480 kcal • 42g Protein';
+        meta.innerText = '16 mins • ~480 kcal • 42g Protein';
         summary.innerText = '"Cook tender salmon fillets in melted butter and crushed garlic. Wilt greens in the pan drippings for a wholesome zero-waste meal."';
         steps.innerHTML = `
           <li>Season salmon with coarse salt, black pepper, and garlic.</li>
@@ -643,7 +661,7 @@
         `;
       } else if (ings.includes('Pasta')) {
         title.innerText = '12-Minute Garlic Butter Spinach Rigatoni';
-        meta.innerText = '⏱ 12 mins • ~420 kcal • 14g Protein';
+        meta.innerText = '12 mins • ~420 kcal • 14g Protein';
         summary.innerText = '"A quick pantry dinner using leftover pasta and greens before they turn."';
         steps.innerHTML = `
           <li>Boil pasta al dente; reserve 2 tbsp cooking water.</li>
@@ -652,7 +670,7 @@
         `;
       } else if (ings.includes('Eggs')) {
         title.innerText = 'Herb Scramble Skillet with Sautéed Veggies';
-        meta.innerText = '⏱ 8 mins • ~310 kcal • 22g Protein';
+        meta.innerText = '8 mins • ~310 kcal • 22g Protein';
         summary.innerText = '"Turn leftover veggies into a rich, velvety high-protein scramble in minutes."';
         steps.innerHTML = `
           <li>Whisk eggs with a pinch of sea salt and pepper.</li>
@@ -661,13 +679,25 @@
         `;
       } else {
         title.innerText = 'Sizzling Garlic Herb Chicken & Greens';
-        meta.innerText = '⏱ 18 mins • ~440 kcal • 45g Protein';
+        meta.innerText = '18 mins • ~440 kcal • 45g Protein';
         summary.innerText = '"Sear seasoned chicken breast in golden garlic butter, then fold in fresh spinach for the last 2 minutes until tender."';
         steps.innerHTML = `
           <li>Cut chicken breast into bite-sized tenders; season with garlic and herbs.</li>
           <li>Melt butter in a medium skillet; cook chicken 5-6 mins until juices run clear.</li>
           <li>Toss spinach into the pan drippings for 90 seconds until wilted. Serve hot!</li>
         `;
+      }
+
+      const pics = { salmon: 'salmon', pasta: 'pasta', eggs: 'eggs', chicken: 'chicken' };
+      const key = ings.includes('Salmon') ? 'salmon' : ings.includes('Pasta') ? 'pasta' : ings.includes('Eggs') ? 'eggs' : 'chicken';
+      const pic = document.getElementById('tool-recipe-img');
+      pic.alt = title.innerText;
+      const next = '/assets/shelf/recipe-' + pics[key] + '.webp';
+      if (!pic.src.endsWith(next)) {
+        pic.style.opacity = 0;
+        pic.loading = 'eager';
+        pic.onload = () => { pic.style.opacity = 1; };
+        pic.src = next;
       }
     }
 

@@ -71,7 +71,9 @@
   --fg-dark: #1C1B18;
   --fg-dark-dim: #66635C;
   --accent: #B8965A;
-  --accent-dim: rgba(184, 150, 90, 0.15);
+  --accent-rgb: 184 150 90;
+  --accent-dim: rgb(var(--accent-rgb) / 0.15);
+  --accent-ink: #7A5C28;
   --green: #4A6B28;
   --leaf: #8BC34A;
   --green-dim: rgba(74, 107, 40, 0.12);
@@ -292,7 +294,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   background: var(--bg-warm);
   color: var(--fg-dark);
 }
-.warm .label { color: #7A5C28; }
+.warm .label { color: var(--accent-ink); }
 .warm .dim { color: var(--fg-dark-dim); }
 
 /* ===== SECTION HELPERS ===== */
@@ -790,7 +792,7 @@ body { font-size: 16px; }
   aspect-ratio: 1;
   z-index: -2;
   pointer-events: none;
-  background: radial-gradient(closest-side, rgba(184, 150, 90, 0.16), transparent 72%);
+  background: radial-gradient(closest-side, rgb(var(--accent-rgb) / 0.16), transparent 72%);
 }
 .hero-media { margin: 0; }
 .hero .dish-frame {
@@ -1045,7 +1047,7 @@ body { font-size: 16px; }
 
 /* ===== PHOTOS: HOW IT WORKS + SIGN-UP ===== */
 .step-media { position: relative; display: block; overflow: hidden; border-radius: 14px; margin-bottom: 6px; aspect-ratio: 1; background: var(--bg-elevated); }
-.step-media::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(184, 150, 90, 0); transition: box-shadow 0.5s var(--ease-out); }
+.step-media::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0); transition: box-shadow 0.5s var(--ease-out); }
 .step-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out), filter 0.6s var(--ease-out); }
 .step h4 { transition: color 0.4s var(--ease-out); }
 @media (max-width: 699px) {
@@ -1057,13 +1059,13 @@ body { font-size: 16px; }
 .subscribe-grid { display: grid; gap: 40px; }
 .subscribe-photo { position: relative; margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7); }
 .subscribe-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 70% center; transition: transform 1.6s var(--ease-out), filter 0.6s var(--ease-out); }
-.subscribe-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(184, 150, 90, 0), inset 0 0 70px rgba(184, 150, 90, 0); transition: box-shadow 0.7s var(--ease-out); }
+.subscribe-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0), inset 0 0 70px rgb(var(--accent-rgb) / 0); transition: box-shadow 0.7s var(--ease-out); }
 /* the photo settles into place as it scrolls in */
 .subscribe-photo.rv:not(.in) img { transform: scale(1.08); }
 /* typing in the email box brightens the photo; a successful sign-up rings it in gold */
 .subscribe-grid:has(#sub-email:focus) .subscribe-photo img { filter: brightness(1.14) saturate(1.08); }
 .subscribe-grid:has(button[data-s="sent"]) .subscribe-photo img { transform: scale(1.04); filter: brightness(1.1) saturate(1.1); }
-.subscribe-grid:has(button[data-s="sent"]) .subscribe-photo::after { box-shadow: inset 0 0 0 1px rgba(184, 150, 90, 0.75), inset 0 0 70px rgba(184, 150, 90, 0.28); }
+.subscribe-grid:has(button[data-s="sent"]) .subscribe-photo::after { box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.75), inset 0 0 70px rgb(var(--accent-rgb) / 0.28); }
 @media (min-width: 860px) {
   .subscribe-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
   .subscribe-grid .subscribe-inner { margin: 0; align-items: flex-start; text-align: left; max-width: 460px; }
@@ -1076,7 +1078,7 @@ body { font-size: 16px; }
 .benefit h3 { transition: color 0.4s var(--ease-out), transform 0.5s var(--ease-out); }
 @media (hover: hover) {
   .step:hover .step-img { transform: scale(1.07); filter: brightness(1.08); }
-  .step:hover .step-media::after { box-shadow: inset 0 0 0 1px rgba(184, 150, 90, 0.7); }
+  .step:hover .step-media::after { box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.7); }
   .step:hover h4 { color: var(--accent); }
   .benefit:hover::before { transform: scaleX(1); }
   .benefit:hover h3 { color: var(--accent); transform: translateX(4px); }
@@ -1093,7 +1095,7 @@ body { font-size: 16px; }
 .money-card h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; color: var(--fg-dark); line-height: 1.2; margin-bottom: 10px; text-wrap: balance; }
 .money-card p { font-size: 0.95rem; line-height: 1.65; color: var(--fg-dark-dim); }
 .money-tip { margin: 28px 0 0; max-width: 640px; background: #fff; border-radius: 16px; border-left: 3px solid var(--accent); padding: 26px 30px 24px; }
-.money-tip-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7A5C28; margin-bottom: 12px; }
+.money-tip-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 12px; }
 .money-tip blockquote { margin: 0; font-family: var(--serif); font-size: 1.5rem; line-height: 1.35; color: var(--fg-dark); text-wrap: balance; }
 .money-tip figcaption { margin-top: 12px; font-size: 0.82rem; color: var(--fg-dark-dim); }
 .money-note { margin-top: 28px; font-size: 0.92rem; line-height: 1.6; color: var(--fg-dark-dim); max-width: 62ch; }
@@ -1114,19 +1116,19 @@ body { font-size: 16px; }
 }
 .btn-primary { --lift-top: #fff; --shade: rgba(0, 0, 0, 0.14); --glow: rgba(255, 255, 255, 0.14); }
 .nav-dl { --glow: rgba(110, 160, 55, 0.3); }
-.sub-form button { --lift-top: rgba(255, 255, 255, 0.45); --shade: rgba(0, 0, 0, 0.2); --glow: rgba(184, 150, 90, 0.32); }
+.sub-form button { --lift-top: rgba(255, 255, 255, 0.45); --shade: rgba(0, 0, 0, 0.2); --glow: rgb(var(--accent-rgb) / 0.32); }
 .btn-primary, .btn-ghost, .nav-dl { transition-property: opacity, transform, border-color, color, box-shadow; }
 .btn-primary:hover, .nav-dl:hover, .sub-form button:hover { opacity: 1; }
 .btn-primary:hover { --glow: rgba(255, 255, 255, 0.3); }
 .nav-dl:hover { --glow: rgba(125, 185, 60, 0.5); }
-.sub-form button:hover { --glow: rgba(184, 150, 90, 0.55); transform: translateY(-2px); }
+.sub-form button:hover { --glow: rgb(var(--accent-rgb) / 0.55); transform: translateY(-2px); }
 .btn-primary:active, .nav-dl:active, .sub-form button:active {
   transform: translateY(1px);
   --glow: rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 1px 0 var(--lift-top), inset 0 -1px 0 var(--shade), 0 0 1px rgba(0, 0, 0, 0.6), 0 3px 10px var(--glow);
 }
 .nav-dl:active { --glow: rgba(110, 160, 55, 0.2); }
-.sub-form button:active { --glow: rgba(184, 150, 90, 0.22); }
+.sub-form button:active { --glow: rgb(var(--accent-rgb) / 0.22); }
 
 /* Arrow relay: the arrow leaves to the right and a new one arrives from the left */
 .ar { position: relative; display: inline-block; flex-shrink: 0; width: 1.05em; height: 1.05em; overflow: hidden; }
@@ -1194,7 +1196,9 @@ body { font-size: 16px; }
 .footer-links a, .form-note a { position: relative; display: inline-block; }
 .footer-links a::after, .form-note a::after {
   content: ''; position: absolute; left: -1px; right: -1px; bottom: -5px; height: 6px; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5C9 1.5 17 6.5 29 3.5S49 2.5 59 4.5' fill='none' stroke='%23B8965A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5C9 1.5 17 6.5 29 3.5S49 2.5 59 4.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5C9 1.5 17 6.5 29 3.5S49 2.5 59 4.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   clip-path: inset(0 100% 0 0);
 }
 @media (hover: hover) {
@@ -1348,9 +1352,8 @@ body { font-size: 16px; }
 <!-- ARCHIVE (warm) -->
 <div class="band warm section-gap" id="archive">
   <div class="band-inner">
-    <div class="label">From the Archive</div>
     <h2 class="heading heading-dark">Past dishes</h2>
-    <p class="sub dim">Every week a new dish. Every dish a new reason to open the fridge.</p>
+    <p class="sub dim">Each Monday's dish moves down here.</p>
     <div class="archive-grid" id="archive-grid">
       <div class="archive-card">
         <img class="archive-thumb" src="/assets/weekly/egusi.jpg" alt="Egusi Soup" width="700" height="700" loading="lazy">
@@ -1383,9 +1386,8 @@ body { font-size: 16px; }
 <!-- FEATURES (dark) -->
 <div id="features" class="band section-gap">
   <div class="band-inner">
-    <div class="label">Meet Fridzo</div>
-    <h2 class="heading heading-white">Your kitchen,<br>finally under control</h2>
-    <p class="sub" style="color: var(--fg-dim);">Track your food across pantry, fridge, and freezer. Get alerts before dates expire. Let Miso turn what you own into meals.</p>
+    <h2 class="heading heading-white">The yoghurt at the back<br>of the fridge</h2>
+    <p class="sub" style="color: var(--fg-dim);">Fridzo keeps your fridge, freezer and pantry in one list and warns you three days before dates run out. Miso cooks with what is there.</p>
     <div class="features-grid">
       <div class="feature">
         <img class="feature-icon" src="/assets/weekly/f-pantry.png" alt="" width="76" height="76" loading="lazy">
@@ -1419,8 +1421,7 @@ body { font-size: 16px; }
 <!-- BENEFITS (dark, lifted) -->
 <div id="benefits" class="band section-gap benefits-band">
   <div class="band-inner">
-    <div class="label">What you get</div>
-    <h2 class="heading heading-white">What Fridzo does<br>for you every week</h2>
+    <h2 class="heading heading-white">What changes once<br>your shopping is in</h2>
     <div class="benefits-grid">
       <div class="benefit">
         <h3>Waste less food</h3>
@@ -1454,7 +1455,6 @@ body { font-size: 16px; }
 <!-- DEMO (warm) -->
 <div id="demo" class="band warm section-gap">
   <div class="band-inner">
-    <div class="label">Live Demo</div>
     <h2 class="heading heading-dark">See how Miso<br>thinks about dinner</h2>
     <p class="sub dim">A sample recipe. In the app, Miso writes yours from your own pantry.</p>
 
@@ -1490,7 +1490,6 @@ body { font-size: 16px; }
 <!-- HOW IT WORKS (dark) -->
 <div class="band section-gap">
   <div class="band-inner">
-    <div class="label">How It Works</div>
     <h2 class="heading heading-white">From store to plate</h2>
     <div class="steps">
       <div class="step">
@@ -1525,7 +1524,6 @@ body { font-size: 16px; }
 <!-- MONEY (warm) -->
 <div id="save-money" class="band warm section-gap">
   <div class="band-inner">
-    <div class="label">Spend Smarter</div>
     <h2 class="heading heading-dark">See where your<br>food money goes</h2>
     <p class="sub dim">Scan a receipt and the summary turns it into a clear picture of what you spend, so you can change what you buy.</p>
     <div class="money-grid">
@@ -1556,8 +1554,7 @@ body { font-size: 16px; }
 <!-- FAQ (dark) -->
 <div class="band section-gap">
   <div class="band-inner">
-    <div class="label">FAQ</div>
-    <h2 class="heading heading-white">Got questions?</h2>
+    <h2 class="heading heading-white">Before you download</h2>
     <div class="faq-list">
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is Fridzo really free to use?</button>
@@ -1587,8 +1584,7 @@ body { font-size: 16px; }
 <div class="band final-band" id="download">
   <div class="band-inner">
     <div class="final">
-      <div class="label">Get Started</div>
-      <h2 class="heading heading-white">Ready to take control<br>of your kitchen?</h2>
+      <h2 class="heading heading-white">Check what's in the fridge<br>before you shop.</h2>
       <p class="sub" style="color: var(--fg); text-align: center;">Download Fridzo free for Android. An iPhone version is in development.</p>
       <div class="final-actions">
         <a href="https://play.google.com/store/apps/details?id=com.adebayoo001.sageapp" target="_blank" rel="noopener" class="btn-primary">Download on Google Play<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -1667,11 +1663,62 @@ function setTitle(text) {
   }));
 }
 
+// The page takes its accent and its grounds from this week's dish photo, so the colour changes
+// every Monday with the dish. If the photo cannot be read or has no colour of its own, the gold stays.
+function hslToRgb(h, s, l) {
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return [Math.round(255 * f(0)), Math.round(255 * f(8)), Math.round(255 * f(4))];
+}
+function applyPalette(h, s) {
+  const r = document.documentElement.style;
+  r.setProperty('--accent', `hsl(${h} ${s}% 62%)`);
+  r.setProperty('--accent-rgb', hslToRgb(h, s, 62).join(' '));
+  r.setProperty('--accent-ink', `hsl(${h} ${Math.round(s * 0.9)}% 30%)`);
+  r.setProperty('--bg', `hsl(${h} 18% 4%)`);
+  r.setProperty('--bg-elevated', `hsl(${h} 14% 7%)`);
+  r.setProperty('--bg-warm', `hsl(${h} 24% 95%)`);
+  r.setProperty('--bg-warm-subtle', `hsl(${h} 20% 91%)`);
+}
+function paintWeek(url) {
+  return new Promise(done => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onerror = () => done();
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = c.height = 32;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(img, 0, 0, 32, 32);
+        const d = g.getImageData(0, 0, 32, 32).data;
+        let x = 0, y = 0, w = 0, sat = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i] / 255, gr = d[i + 1] / 255, b = d[i + 2] / 255;
+          const max = Math.max(r, gr, b), min = Math.min(r, gr, b), dl = max - min, l = (max + min) / 2;
+          if (dl < 0.08) continue;
+          const s = dl / (1 - Math.abs(2 * l - 1));
+          let h = max === r ? ((gr - b) / dl) % 6 : max === gr ? (b - r) / dl + 2 : (r - gr) / dl + 4;
+          h = (h * 60 + 360) % 360;
+          const wt = s * (1 - Math.abs(2 * l - 1));   // vivid mid-tones count most
+          x += Math.cos(h * Math.PI / 180) * wt; y += Math.sin(h * Math.PI / 180) * wt; w += wt; sat += s * wt;
+        }
+        if (w >= 3) applyPalette(Math.round((Math.atan2(y, x) * 180 / Math.PI + 360) % 360), Math.round(Math.min(62, Math.max(40, (sat / w) * 100))));
+      } catch (e) { /* a photo the browser will not let us read: keep the gold */ }
+      done();
+    };
+    img.src = url;
+  });
+}
+let paletteReady = Promise.resolve();
+
 function showDishes(dishes) {
   const [now, ...past] = dishes;
   setTitle(now.title);
   $('dish-desc').textContent = now.description;
   $('dish-img').src = imageUrl(now.image_path);
+  paletteReady = paintWeek(imageUrl(now.image_path));
   $('dish-img').alt = now.title;
   $('dish-week').textContent = weekLabel(now.week_start);
   $('dish-week').hidden = false;
@@ -1761,7 +1808,7 @@ setTitle($('dish-title').innerText.replace(/\s+/g, ' '));
 // photo and the fonts are ready, or after 2.5s at most (slow connection: built-in dish shows)
 const root = document.documentElement;
 Promise.race([
-  loadDishes().then(() => Promise.all([$('dish-img').decode().catch(() => {}), document.fonts ? document.fonts.ready : 0])),
+  loadDishes().then(() => Promise.all([$('dish-img').decode().catch(() => {}), document.fonts ? document.fonts.ready : 0, paletteReady])),
   new Promise(done => setTimeout(done, 2500))
 ]).then(() => requestAnimationFrame(() => root.classList.add('ready')));
 
